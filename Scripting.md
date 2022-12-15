@@ -9,7 +9,7 @@ Scripts can be via command, like so:
 And script's can be run from inside Java code like so:
 ```java
 // Import script package
-import net.forthecrown.core.scripts2.*;
+import net.forthecrown.core.script2.*;
 
 // This name is the script's relative path within the scripts directory
 // and it should end in '.js'
