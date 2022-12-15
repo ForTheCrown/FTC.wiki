@@ -3,8 +3,8 @@ Scripts can be via command, like so:
 ```
 /scripts run <script name> [function name]
 ```
--- `<script name>` - The script's file path within the `scripts` directory, you can use tab completions to find the one you're looking for.  
--- `[function name]` - An optional argument for the name of the function within the script to call.  
+- `<script name>` - The script's file path within the `scripts` directory, you can use tab completions to find the one you're looking for.  
+- `[function name]` - An optional argument for the name of the function within the script to call.  
   
 And script's can be run from inside Java code like so:
 ```java
