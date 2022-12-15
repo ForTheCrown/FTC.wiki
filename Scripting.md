@@ -1,6 +1,3 @@
-# Scripting
-FTC uses the Nashorn Scripting Engine to run JavaScript script files. Most, if not all, scripts reside in the `scripts` folder in the plugin's data folder.
-
 ## Running Scripts
 Scripts can be via command, like so:
 ```
