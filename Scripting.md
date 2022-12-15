@@ -85,7 +85,7 @@ On top of this, the script engine also comes with a built-in `Log4J` logger whic
 logger.info("Logger message, argument: {}", argument);
 ```
 ## Extra
-- [ScriptManager](../tree/main/src/main/java/net/forthecrown/core/script2/ScriptManager)
-- [Script class](../tree/main/src/main/java/net/forthecrown/core/script2/Script)
+- [ScriptManager](../tree/main/src/main/java/net/forthecrown/core/script2/ScriptManager.java)
+- [Script class](../tree/main/src/main/java/net/forthecrown/core/script2/Script.java)
 - [Nashorn GitHub](https://github.com/openjdk/nashorn)
 - [Nashorn Javadoc](https://www.javadoc.io/doc/org.openjdk.nashorn/nashorn-core/latest/org.openjdk.nashorn/module-summary.html)
