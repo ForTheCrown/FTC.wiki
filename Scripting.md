@@ -1,12 +1,28 @@
 ## Running Scripts
-Scripts can be via command, like so:
+### By command
 ```
 /scripts run <script name> [function name]
 ```
 - `<script name>` - The script's file path within the `scripts` directory, you can use tab completions to find the one you're looking for.  
 - `[function name]` - An optional argument for the name of the function within the script to call.  
-  
-And script's can be run from inside Java code like so:
+You can also execute raw JavaScript code by using the `eval` command like so:
+```
+/scripts eval <java script code>
+```
+#### Examples:
+```bash
+# Simply runs the script file, not calling any methods
+/scripts run path/to/script.js
+
+# Evaluates the script file like above, and after executes
+# The method named 'methodName'
+/scripts run path/to/script.js methodName
+
+# Simply executes the raw JavaScript that's passed to it
+/scripts eval let x = 0; let y = 1; print(x + y);
+```
+
+### From Java code
 ```java
 // Import script package
 import net.forthecrown.core.script2.*;
