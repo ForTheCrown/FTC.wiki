@@ -51,6 +51,11 @@ Example of the JSON:
 }
 ```
 If a script is not intended to be automatically loaded, do not add it to the `loader.json`
+## Inbuilt Objects
+FTC's scripts come with 2 inbuilt objects, these are the `scheduler` and `events` objects, 
+read more about them here:
+- [Event Listeners](https://github.com/ForTheCrown/FTC/wiki/Listening-to-Events)
+- [Scheduler](https://github.com/ForTheCrown/FTC/wiki/Task-Scheduling)
 ## Inbuilt types
 All scripts created by using FTC's scripting abstractions will have the following types built into them.
 - `org.bukkit.Bukkit`
