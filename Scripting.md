@@ -1,5 +1,5 @@
 ## Running Scripts
-### By command
+### By Command
 ```
 /scripts run <script name> [function name]
 ```
@@ -12,17 +12,14 @@ You can also execute raw JavaScript code by using the `eval` command like so:
 ```
 
 #### Examples:
-```bash
-# Simply runs the script file, not calling any methods
-/scripts run path/to/script.js
+`/scripts run path/to/script.js`  
+Simply runs the script file, not calling any methods
 
-# Evaluates the script file like above, and after executes
-# The method named 'methodName'
-/scripts run path/to/script.js methodName
+`/scripts run path/to/script.js methodName`  
+Evaluates the script file like above, and after executes The method named 'methodName'
 
-# Simply executes the raw JavaScript that's passed to it
-/scripts eval let x = 0; let y = 1; print(x + y);
-```
+`/scripts eval let x = 0; let y = 1; print(x + y);`  
+Executes the raw JavaScript code that's passed to it
 
 ### From Java code
 ```java
