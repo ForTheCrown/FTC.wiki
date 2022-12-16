@@ -5,10 +5,12 @@
 ```
 - `<script name>` - The script's file path within the `scripts` directory, you can use tab completions to find the one you're looking for.  
 - `[function name]` - An optional argument for the name of the function within the script to call.  
+    
 You can also execute raw JavaScript code by using the `eval` command like so:
 ```
 /scripts eval <java script code>
 ```
+
 #### Examples:
 ```bash
 # Simply runs the script file, not calling any methods
