@@ -74,11 +74,11 @@ If this value is not set, no script is used. See the Scripts section for more in
 ---
 ### `eventClass`
 The fully qualified class name of the event this challenge listens for.  
-If no script is given, then this class must be a sub-class of `PlayerEvent`, otherwise the challenge handler will not be able to get the player from the event.  
+If no script is given, then this class must be a sub-class of `PlayerEvent`, otherwise, the challenge handler will not be able to get the player from the event.  
   
 If a script is given, but no event handling method is specified AND the event is not a sub-class of `PlayerEvent`, then this system requires that the script specifies a `getPlayer` method which takes the event as input and returns the event's player object.  
   
-If this value is unset or left as `"custom"`, then this challenge will never be called from an ingame event, and will instead require to be manually triggered by FTC's plugin.
+If this value is unset or left as `"custom"`, then this challenge will never be called from an in-game event, and will instead require to be manually triggered by FTC's plugin.
 
 # Scripting
 Script files are stored in `plugins/ForTheCrown/scripts` as `.js` files.  
@@ -108,7 +108,7 @@ Gives the player the given amount of points.
   
 **Params**:
 - `player`: The player object, can be a player, UUID, User, or the player's name.
-- `points`: The amount of points to give the player.
+- `points`: The number of points to give the player.
 ---
 ```java
 boolean hasCompleted(Object player);
@@ -174,3 +174,5 @@ function onActivate(handle);
 function onReset(handle);
 
 ```
+Although these methods have a `ChallengeHandle` object passed to them via parameters, 
+you can access the challenge object or its handle at any time with `_challengeHandle` and `_challenge`
