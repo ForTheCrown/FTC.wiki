@@ -175,4 +175,7 @@ function onReset(handle);
 
 ```
 Although these methods have a `ChallengeHandle` object passed to them via parameters, 
-you can access the challenge object or its handle at any time with `_challengeHandle` and `_challenge`
+you can access the challenge object or its handle at any time with `_challengeHandle` 
+and `_challenge`. Be aware that due to the current scripting system, these fields will 
+not be available during initial script evaluation, only after the script is evaluated, 
+are they made available
