@@ -36,7 +36,7 @@ Aliases: `alias` `command` `list`
 Description: `Command description`
 ### Arguments
 **`/foo <bar: type>`**:  
-> Documentation notes about the above argument
+> Documentation notes about the above argument  
 > More documentation
 
 **`/foo bar`**:
