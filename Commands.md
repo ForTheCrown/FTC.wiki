@@ -1,241 +1,241 @@
 # Table of contents
 1. [Guild](#net_forthecrown_commands_guild)
-    1. [guildchat](#net_forthecrown_commands_guild_GuildChatNode)
-    2. [guild](#net_forthecrown_commands_guild_GuildCommands$CommandGuild)
-    3. [guildchunks](#net_forthecrown_commands_guild_GuildChunkNode)
-    4. [guildjoin](#net_forthecrown_commands_guild_GuildJoinNode)
-    5. [guildhelp](#net_forthecrown_commands_guild_GuildHelpNode)
-    6. [guilddiscover](#net_forthecrown_commands_guild_GuildDiscoveryNode)
-    7. [guildperm](#net_forthecrown_commands_guild_GuildPermNode)
-    8. [guilds](#net_forthecrown_commands_guild_GuildListNode)
-    9. [guildleave](#net_forthecrown_commands_guild_GuildLeaveNode)
-    10. [guildinvite](#net_forthecrown_commands_guild_GuildInviteNode)
-    11. [deleteguild](#net_forthecrown_commands_guild_GuildDeleteNode)
-    12. [guildmultiplier](#net_forthecrown_commands_guild_GuildMultiplierNode)
-    13. [guildinfo](#net_forthecrown_commands_guild_GuildInfoNode)
-    14. [guildcreate](#net_forthecrown_commands_guild_GuildCreateNode)
-    15. [guildkick](#net_forthecrown_commands_guild_GuildKickNode)
-    16. [guildset](#net_forthecrown_commands_guild_GuildSetNode)
-    17. [guilddemote](#net_forthecrown_commands_guild_GuildChangeRankNode)
-    18. [guildpromote](#net_forthecrown_commands_guild_GuildChangeRankNode)
+    - /guildchat
+    - /guild
+    - /guildchunks
+    - /guildjoin
+    - /guildhelp
+    - /guilddiscover
+    - /guildperm
+    - /guilds
+    - /guildleave
+    - /guildinvite
+    - /deleteguild
+    - /guildmultiplier
+    - /guildinfo
+    - /guildcreate
+    - /guildkick
+    - /guildset
+    - /guilddemote
+    - /guildpromote
 2. [Home](#net_forthecrown_commands_home)
-    1. [sethome](#net_forthecrown_commands_home_CommandSetHome)
-    2. [deletehome](#net_forthecrown_commands_home_CommandDeleteHome)
-    3. [homelist](#net_forthecrown_commands_home_CommandHomeList)
-    4. [home](#net_forthecrown_commands_home_CommandHome)
+    - /sethome
+    - /deletehome
+    - /homelist
+    - /home
 3. [Economy](#net_forthecrown_commands_economy)
-    1. [deposit](#net_forthecrown_commands_economy_CommandDeposit)
-    2. [becomebaron](#net_forthecrown_commands_economy_CommandBecomeBaron)
-    3. [pay](#net_forthecrown_commands_economy_CommandPay)
-    4. [shop](#net_forthecrown_commands_economy_CommandShop)
-    5. [shophistory](#net_forthecrown_commands_economy_CommandShopHistory)
-    6. [withdraw](#net_forthecrown_commands_economy_CommandWithdraw)
-    7. [sell](#net_forthecrown_commands_economy_CommandSell)
-    8. [editshop](#net_forthecrown_commands_economy_CommandEditShop)
+    - /deposit
+    - /becomebaron
+    - /pay
+    - /shop
+    - /shophistory
+    - /withdraw
+    - /sell
+    - /editshop
 4. [Admin](#net_forthecrown_commands_admin)
-    1. [ftcstruct](#net_forthecrown_commands_admin_CommandFtcStruct)
-    2. [dungeons](#net_forthecrown_commands_admin_CommandDungeons)
-    3. [sc](#net_forthecrown_commands_admin_CommandStaffChat)
-    4. [sudo](#net_forthecrown_commands_admin_CommandSudo)
-    5. [endopener](#net_forthecrown_commands_admin_CommandEndOpener)
-    6. [launch](#net_forthecrown_commands_admin_CommandLaunch)
-    7. [illegalworlds](#net_forthecrown_commands_admin_CommandIllegalWorlds)
-    8. [vanish](#net_forthecrown_commands_admin_CommandVanish)
-    9. [joininfo](#net_forthecrown_commands_admin_CommandJoinInfo)
-    10. [royalsword](#net_forthecrown_commands_admin_CommandRoyalSword)
-    11. [getpos](#net_forthecrown_commands_admin_CommandGetPos)
-    12. [makeaward](#net_forthecrown_commands_admin_CommandMakeAward)
-    13. [memory](#net_forthecrown_commands_admin_CommandMemory)
-    14. [speed](#net_forthecrown_commands_admin_CommandSpeed)
-    15. [npc](#net_forthecrown_commands_admin_CommandNPC)
-    16. [gm](#net_forthecrown_commands_admin_CommandGameMode)
-    17. [time](#net_forthecrown_commands_admin_CommandTime)
-    18. [gift](#net_forthecrown_commands_admin_CommandGift)
-    19. [ftcsave](#net_forthecrown_commands_admin_SaveReloadCommands)
-    20. [creative](#net_forthecrown_commands_admin_CommandSpecificGameMode)
-    21. [broadcast](#net_forthecrown_commands_admin_CommandBroadcast)
-    22. [world](#net_forthecrown_commands_admin_CommandWorld)
-    23. [top](#net_forthecrown_commands_admin_CommandTop)
-    24. [spectator](#net_forthecrown_commands_admin_CommandSpecificGameMode)
-    25. [getoffset](#net_forthecrown_commands_admin_CommandGetOffset)
-    26. [sign](#net_forthecrown_commands_admin_CommandSign)
-    27. [teleport](#net_forthecrown_commands_admin_CommandTeleport)
-    28. [survival](#net_forthecrown_commands_admin_CommandSpecificGameMode)
-    29. [adventure](#net_forthecrown_commands_admin_CommandSpecificGameMode)
-    30. [ftcreload](#net_forthecrown_commands_admin_SaveReloadCommands)
-    31. [hologram](#net_forthecrown_commands_admin_CommandHologram)
-    32. [playertime](#net_forthecrown_commands_admin_CommandPlayerTime)
-    33. [tp_exact](#net_forthecrown_commands_admin_CommandTeleportExact)
-    34. [skull](#net_forthecrown_commands_admin_CommandSkull)
-    35. [scripts](#net_forthecrown_commands_admin_CommandScripts)
-    36. [resourceworld](#net_forthecrown_commands_admin_CommandResourceWorld)
-    37. [structfunction](#net_forthecrown_commands_admin_CommandStructFunction)
+    - /ftcstruct
+    - /dungeons
+    - /sc
+    - /sudo
+    - /endopener
+    - /launch
+    - /illegalworlds
+    - /vanish
+    - /joininfo
+    - /royalsword
+    - /getpos
+    - /makeaward
+    - /memory
+    - /speed
+    - /npc
+    - /gm
+    - /time
+    - /gift
+    - /ftcsave
+    - /creative
+    - /broadcast
+    - /world
+    - /top
+    - /spectator
+    - /getoffset
+    - /sign
+    - /teleport
+    - /survival
+    - /adventure
+    - /ftcreload
+    - /hologram
+    - /playertime
+    - /tp_exact
+    - /skull
+    - /scripts
+    - /resourceworld
+    - /structfunction
 5. [User](#net_forthecrown_commands_user)
-    1. [user_titles](#net_forthecrown_commands_user_UserTitlesNode)
-    2. [user_earnings](#net_forthecrown_commands_user_UserEarningsNode)
-    3. [user_timestamps](#net_forthecrown_commands_user_UserTimeNode)
-    4. [user_tab](#net_forthecrown_commands_user_UserTabNode)
-    5. [user_cosmetics](#net_forthecrown_commands_user_UserCosmeticsNode)
-    6. [ftcuser](#net_forthecrown_commands_user_UserCommands$UserCommand)
+    - /user_titles
+    - /user_earnings
+    - /user_timestamps
+    - /user_tab
+    - /user_cosmetics
+    - /ftcuser
 6. [Tpa](#net_forthecrown_commands_tpa)
-    1. [tpdenyall](#net_forthecrown_commands_tpa_CommandTpDenyAll)
-    2. [tpdeny](#net_forthecrown_commands_tpa_CommandTpDeny)
-    3. [tpcancel](#net_forthecrown_commands_tpa_CommandTpCancel)
-    4. [tpask](#net_forthecrown_commands_tpa_CommandTpask)
-    5. [tpaskhere](#net_forthecrown_commands_tpa_CommandTpaskHere)
-    6. [tpacancel](#net_forthecrown_commands_tpa_CommandTpaCancel)
-    7. [tpaccept](#net_forthecrown_commands_tpa_CommandTpaAccept)
+    - /tpdenyall
+    - /tpdeny
+    - /tpcancel
+    - /tpask
+    - /tpaskhere
+    - /tpacancel
+    - /tpaccept
 7. [Punish](#net_forthecrown_commands_punish)
-    1. [ban](#net_forthecrown_commands_punish_PunishmentCommand)
-    2. [mute](#net_forthecrown_commands_punish_PunishmentCommand)
-    3. [unban](#net_forthecrown_commands_punish_PardonCommand)
-    4. [kick](#net_forthecrown_commands_punish_PunishmentCommand$CommandKick)
-    5. [ipban](#net_forthecrown_commands_punish_PunishmentCommand)
-    6. [notes](#net_forthecrown_commands_punish_CommandNotes)
-    7. [smite](#net_forthecrown_commands_punish_CommandSmite)
-    8. [jail](#net_forthecrown_commands_punish_CommandJail)
-    9. [seperate](#net_forthecrown_commands_punish_CommandSeparate)
-    10. [unbanip](#net_forthecrown_commands_punish_PardonCommand)
-    11. [punish](#net_forthecrown_commands_punish_CommandPunish)
-    12. [jails](#net_forthecrown_commands_punish_CommandJails)
-    13. [unsoftmute](#net_forthecrown_commands_punish_PardonCommand)
-    14. [unjail](#net_forthecrown_commands_punish_PardonCommand)
-    15. [unmute](#net_forthecrown_commands_punish_PardonCommand)
-    16. [softmute](#net_forthecrown_commands_punish_PunishmentCommand)
+    - /ban
+    - /mute
+    - /unban
+    - /kick
+    - /ipban
+    - /notes
+    - /smite
+    - /jail
+    - /seperate
+    - /unbanip
+    - /punish
+    - /jails
+    - /unsoftmute
+    - /unjail
+    - /unmute
+    - /softmute
 8. [Item](#net_forthecrown_commands_item)
-    1. [itemname](#net_forthecrown_commands_item_ItemNameNode)
-    2. [items](#net_forthecrown_commands_item_ItemModCommands$ItemStacksCommand)
-    3. [enchant](#net_forthecrown_commands_item_EnchantmentNode)
-    4. [lore](#net_forthecrown_commands_item_ItemLoreNode)
-    5. [item_data](#net_forthecrown_commands_item_ItemDataNode)
-    6. [item_attribute_modifiers](#net_forthecrown_commands_item_ItemAttributeNode)
+    - /itemname
+    - /items
+    - /enchant
+    - /lore
+    - /item_data
+    - /item_attribute_modifiers
 9. [Markets](#net_forthecrown_commands_markets)
-    1. [unmerge](#net_forthecrown_commands_markets_CommandUnmerge)
-    2. [mergeshop](#net_forthecrown_commands_markets_CommandMergeShop)
-    3. [marketappeal](#net_forthecrown_commands_markets_CommandMarketAppeal)
-    4. [unclaimshop](#net_forthecrown_commands_markets_CommandUnclaimShop)
-    5. [marketevict](#net_forthecrown_commands_markets_CommandMarketWarning)
-    6. [shoptrust](#net_forthecrown_commands_markets_CommandShopTrust)
-    7. [marketediting](#net_forthecrown_commands_markets_CommandMarketEditing)
-    8. [transfershop](#net_forthecrown_commands_markets_CommandTransferShop)
-    9. [market](#net_forthecrown_commands_markets_CommandMarket)
+    - /unmerge
+    - /mergeshop
+    - /marketappeal
+    - /unclaimshop
+    - /marketevict
+    - /shoptrust
+    - /marketediting
+    - /transfershop
+    - /market
 10. [Uncategorized](#net_forthecrown_commands)
-    1. [eavesdrop_muted](#net_forthecrown_commands_ToggleCommand)
-    2. [playtime](#net_forthecrown_commands_UserMapCommand)
-    3. [rank](#net_forthecrown_commands_CommandRank)
-    4. [near](#net_forthecrown_commands_CommandNear)
-    5. [gemtop](#net_forthecrown_commands_UserMapTopCommand)
-    6. [profile](#net_forthecrown_commands_CommandProfile)
-    7. [cartography](#net_forthecrown_commands_ToolBlockCommands)
-    8. [dynmaptoggle](#net_forthecrown_commands_ToggleCommand$1)
-    9. [playerridingtoggle](#net_forthecrown_commands_ToggleCommand$2)
-    10. [topvoters](#net_forthecrown_commands_UserMapTopCommand)
-    11. [nickname](#net_forthecrown_commands_CommandNickname)
-    12. [ftc_me](#net_forthecrown_commands_CommandMe)
-    13. [enderchest](#net_forthecrown_commands_ToolBlockCommands)
-    14. [fly](#net_forthecrown_commands_ToggleCommand)
-    15. [votes](#net_forthecrown_commands_UserMapCommand)
-    16. [marriagechattoggle](#net_forthecrown_commands_ToggleCommand$3)
-    17. [deathtop](#net_forthecrown_commands_CommandLeaderboard)
-    18. [loom](#net_forthecrown_commands_ToolBlockCommands)
-    19. [kittycannon](#net_forthecrown_commands_CommandDumbThing)
-    20. [leave](#net_forthecrown_commands_CommandLeave)
-    21. [hat](#net_forthecrown_commands_CommandHat)
-    22. [workbench](#net_forthecrown_commands_ToolBlockCommands)
-    23. [reply](#net_forthecrown_commands_CommandReply)
-    24. [guildtop](#net_forthecrown_commands_UserMapTopCommand)
-    25. [grindstone](#net_forthecrown_commands_ToolBlockCommands)
-    26. [paytoggle](#net_forthecrown_commands_ToggleCommand)
-    27. [marrytoggle](#net_forthecrown_commands_ToggleCommand)
-    28. [profiletoggle](#net_forthecrown_commands_ToggleCommand)
-    29. [tell](#net_forthecrown_commands_CommandTell)
-    30. [toggleinvites](#net_forthecrown_commands_ToggleCommand)
-    31. [back](#net_forthecrown_commands_CommandBack)
-    32. [rankchat](#net_forthecrown_commands_ToggleCommand)
-    33. [smithingtable](#net_forthecrown_commands_ToolBlockCommands)
-    34. [eavesdrop_dm](#net_forthecrown_commands_ToggleCommand)
-    35. [ignore](#net_forthecrown_commands_CommandIgnore)
-    36. [eavesdrop_mchat](#net_forthecrown_commands_ToggleCommand)
-    37. [afk](#net_forthecrown_commands_CommandAfk)
-    38. [baltop](#net_forthecrown_commands_UserMapTopCommand)
-    39. [balance](#net_forthecrown_commands_UserMapCommand)
-    40. [beezooka](#net_forthecrown_commands_CommandDumbThing)
-    41. [suicide](#net_forthecrown_commands_CommandSuicide)
-    42. [setspawn](#net_forthecrown_commands_CommandSetSpawn)
-    43. [gems](#net_forthecrown_commands_UserMapCommand)
-    44. [staffchattoggle](#net_forthecrown_commands_CommandSelfOrUser)
-    45. [eavesdrop_gchat](#net_forthecrown_commands_ToggleCommand)
-    46. [itembreakwarning](#net_forthecrown_commands_ToggleCommand)
-    47. [disposal](#net_forthecrown_commands_CommandSelfOrUser)
-    48. [toggleemotes](#net_forthecrown_commands_ToggleCommand)
-    49. [eavesdrop_signs](#net_forthecrown_commands_ToggleCommand)
-    50. [ignoreac](#net_forthecrown_commands_ToggleCommand)
-    51. [mail](#net_forthecrown_commands_CommandMail)
-    52. [stonecutter](#net_forthecrown_commands_ToolBlockCommands)
-    53. [settings](#net_forthecrown_commands_CommandSettings)
-    54. [playtimetop](#net_forthecrown_commands_UserMapTopCommand)
-    55. [feed](#net_forthecrown_commands_CommandSelfOrUser)
-    56. [repair](#net_forthecrown_commands_CommandSelfOrUser)
-    57. [guildrankchat](#net_forthecrown_commands_ToggleCommand)
-    58. [challenges](#net_forthecrown_commands_CommandChallenges)
-    59. [cosmetics](#net_forthecrown_commands_CommandCosmetics)
-    60. [flist](#net_forthecrown_commands_CommandList)
-    61. [heal](#net_forthecrown_commands_CommandSelfOrUser)
-    62. [godmode](#net_forthecrown_commands_ToggleCommand)
-    63. [hulksmash](#net_forthecrown_commands_ToggleCommand)
-    64. [say](#net_forthecrown_commands_CommandSay)
-    65. [toggleguildchat](#net_forthecrown_commands_ToggleCommand$4)
-    66. [ignorelist](#net_forthecrown_commands_CommandIgnoreList)
-    67. [tpatoggle](#net_forthecrown_commands_ToggleCommand)
-    68. [crowntop](#net_forthecrown_commands_CommandLeaderboard$1)
-    69. [wild](#net_forthecrown_commands_CommandWild)
+    - /eavesdrop_muted
+    - /playtime
+    - /rank
+    - /near
+    - /gemtop
+    - /profile
+    - /cartography
+    - /dynmaptoggle
+    - /playerridingtoggle
+    - /topvoters
+    - /nickname
+    - /ftc_me
+    - /enderchest
+    - /fly
+    - /votes
+    - /marriagechattoggle
+    - /deathtop
+    - /loom
+    - /kittycannon
+    - /leave
+    - /hat
+    - /workbench
+    - /reply
+    - /guildtop
+    - /grindstone
+    - /paytoggle
+    - /marrytoggle
+    - /profiletoggle
+    - /tell
+    - /toggleinvites
+    - /back
+    - /rankchat
+    - /smithingtable
+    - /eavesdrop_dm
+    - /ignore
+    - /eavesdrop_mchat
+    - /afk
+    - /baltop
+    - /balance
+    - /beezooka
+    - /suicide
+    - /setspawn
+    - /gems
+    - /staffchattoggle
+    - /eavesdrop_gchat
+    - /itembreakwarning
+    - /disposal
+    - /toggleemotes
+    - /eavesdrop_signs
+    - /ignoreac
+    - /mail
+    - /stonecutter
+    - /settings
+    - /playtimetop
+    - /feed
+    - /repair
+    - /guildrankchat
+    - /challenges
+    - /cosmetics
+    - /flist
+    - /heal
+    - /godmode
+    - /hulksmash
+    - /say
+    - /toggleguildchat
+    - /ignorelist
+    - /tpatoggle
+    - /crowntop
+    - /wild
 11. [Marriage](#net_forthecrown_commands_marriage)
-    1. [marry](#net_forthecrown_commands_marriage_CommandMarry)
-    2. [divorce](#net_forthecrown_commands_marriage_CommandDivorce)
-    3. [marryaccept](#net_forthecrown_commands_marriage_CommandMarriageAccept)
-    4. [marrydeny](#net_forthecrown_commands_marriage_CommandMarriageDeny)
-    5. [marriagechat](#net_forthecrown_commands_marriage_CommandMarriageChat)
+    - /marry
+    - /divorce
+    - /marryaccept
+    - /marrydeny
+    - /marriagechat
 12. [Usables](#net_forthecrown_commands_usables)
-    1. [warps](#net_forthecrown_commands_usables_CommandUseCmdList)
-    2. [kits](#net_forthecrown_commands_usables_CommandUseCmdList)
-    3. [warp](#net_forthecrown_commands_usables_UseCmdCommand$WarpCommand)
-    4. [kit](#net_forthecrown_commands_usables_UseCmdCommand$KitCommand)
-    5. [area_triggers](#net_forthecrown_commands_usables_TriggerNode)
-    6. [usable_block](#net_forthecrown_commands_usables_UsableBlockNode)
-    7. [usable_entity](#net_forthecrown_commands_usables_UsableEntityNode)
-    8. [interactable](#net_forthecrown_commands_usables_InteractableCommands$CommandInteractable)
+    - /warps
+    - /kits
+    - /warp
+    - /kit
+    - /area_triggers
+    - /usable_block
+    - /usable_entity
+    - /interactable
 13. [Waypoint](#net_forthecrown_commands_waypoint)
-    1. [createwaypoint](#net_forthecrown_commands_waypoint_CommandCreateWaypoint)
-    2. [invite](#net_forthecrown_commands_waypoint_CommandInvite)
-    3. [homewaypoint](#net_forthecrown_commands_waypoint_CommandHomeWaypoint)
-    4. [waypoints](#net_forthecrown_commands_waypoint_CommandWaypoints)
-    5. [movein](#net_forthecrown_commands_waypoint_CommandMoveIn)
-    6. [visit](#net_forthecrown_commands_waypoint_CommandVisit)
+    - /createwaypoint
+    - /invite
+    - /homewaypoint
+    - /waypoints
+    - /movein
+    - /visit
 14. [Test](#net_forthecrown_commands_test)
-    1. [ftctest](#net_forthecrown_commands_test_CommandFtcTest)
-    2. [boundsdraw](#net_forthecrown_commands_test_CommandBoundsDraw)
+    - /ftctest
+    - /boundsdraw
 15. [Click](#net_forthecrown_commands_click)
-    1. [clickable_text](#net_forthecrown_commands_click_CommandClickableText)
+    - /clickable_text
 16. [Emotes](#net_forthecrown_commands_emotes)
-    1. [pog](#net_forthecrown_commands_emotes_EmotePog)
-    2. [jingle](#net_forthecrown_commands_emotes_EmoteJingle)
-    3. [scare](#net_forthecrown_commands_emotes_EmoteScare)
-    4. [bonk](#net_forthecrown_commands_emotes_EmoteBonk)
-    5. [hug](#net_forthecrown_commands_emotes_EmoteHug)
-    6. [pet](#net_forthecrown_commands_emotes_EmotePet)
-    7. [mwah](#net_forthecrown_commands_emotes_EmoteSmooch)
-    8. [poke](#net_forthecrown_commands_emotes_EmotePoke)
+    - /pog
+    - /jingle
+    - /scare
+    - /bonk
+    - /hug
+    - /pet
+    - /mwah
+    - /poke
 17. [Help](#net_forthecrown_commands_help)
-    1. [bank](#net_forthecrown_commands_help_HelpCommand$HelpBank)
-    2. [shophelp](#net_forthecrown_commands_help_HelpCommand$HelpShop)
-    3. [findpost](#net_forthecrown_commands_help_HelpCommand$HelpFindPost)
-    4. [rules](#net_forthecrown_commands_help_HelpCommand$HelpRules)
-    5. [discord](#net_forthecrown_commands_help_HelpCommand$HelpDiscord)
-    6. [posthelp](#net_forthecrown_commands_help_HelpCommand$HelpPost)
-    7. [ip](#net_forthecrown_commands_help_HelpCommand$HelpIp)
-    8. [map](#net_forthecrown_commands_help_HelpCommand$HelpMap)
-    9. [help](#net_forthecrown_commands_help_CommandHelp)
-    10. [spawn](#net_forthecrown_commands_help_HelpCommand$HelpSpawn)
+    - /bank
+    - /shophelp
+    - /findpost
+    - /rules
+    - /discord
+    - /posthelp
+    - /ip
+    - /map
+    - /help
+    - /spawn
 # Guild <a name="net_forthecrown_commands_guild"></a>
 # /guildchat <a name="net_forthecrown_commands_guild_GuildChatNode"></a>
 Guild command, see '/help guild' for more info  
@@ -711,7 +711,7 @@ Pay another player
 Permission: `ftc.commands.pay`  
 ## Usages
 ```yaml
-/pay <players> <amount: number(1..)> [message]
+/pay <players> <amount: number(1..)> [<message>]
 # Pays all <players> an <amount> of rhines [message] specifies
 # an optional message to send to players being paid.
 ```
@@ -832,7 +832,7 @@ Admin command to manage the dungeons
 Permission: `ftc.commands.dungeons`  
 ## Usages
 ```yaml
-/dungeons spawndummy [location: x,y,z]
+/dungeons spawndummy [<location: x,y,z>]
 # Spawns a punching bag
 # if [location] is not set, spawns it
 # where you're standing
@@ -878,7 +878,7 @@ Permission: `ftc.commands.sudo`
 ```
 
 # /endopener <a name="net_forthecrown_commands_admin_CommandEndOpener"></a>
-An FTC command  
+An FTC command (default description)  
   
 Permission: `ftc.admin`  
 
@@ -940,12 +940,12 @@ Aliases: `v`
 ```
 
 # /joininfo <a name="net_forthecrown_commands_admin_CommandJoinInfo"></a>
-An FTC command  
+An FTC command (default description)  
   
 Permission: `ftc.admin`  
 
 # /royalsword <a name="net_forthecrown_commands_admin_CommandRoyalSword"></a>
-An FTC command  
+An FTC command (default description)  
   
 Permission: `ftc.royalsword`  
 ## Usages
@@ -972,7 +972,7 @@ Gets the accurate position of a player
 Permission: `ftc.commands.getpos`  
 
 # /makeaward <a name="net_forthecrown_commands_admin_CommandMakeAward"></a>
-An FTC command  
+An FTC command (default description)  
   
 Permission: `ftc.commands.makeaward`  
 
@@ -981,14 +981,19 @@ Displays current memory usage information
   
 Permission: `ftc.commands.memory`  
 Aliases: `mem`  
+## Usages
+```yaml
+/memory
+# Displays current memory usage information
+```
 
 # /speed <a name="net_forthecrown_commands_admin_CommandSpeed"></a>
-An FTC command  
+An FTC command (default description)  
   
 Permission: `ftc.admin`  
 
 # /npc <a name="net_forthecrown_commands_admin_CommandNPC"></a>
-An FTC command  
+An FTC command (default description)  
   
 Permission: `ftc.commands.npc`  
 
@@ -1022,14 +1027,14 @@ Permission: `ftc.commands.time`
 /time add <time: world time>
 # Adds to <time> the world's time
 
-/time get [world]
+/time get [<world>]
 # Gets the current world time in [world].
 # If [world] is not set, gets the time in
 # the world you're in
 ```
 
 # /gift <a name="net_forthecrown_commands_admin_CommandGift"></a>
-An FTC command  
+An FTC command (default description)  
   
 Permission: `ftc.admin`  
 
@@ -1107,6 +1112,11 @@ Aliases: `gmsp`
 Gets the offset between 2 selected points  
   
 Permission: `ftc.admin`  
+## Usages
+```yaml
+/getoffset
+# Gets the offset between 2 selected points
+```
 
 # /sign <a name="net_forthecrown_commands_admin_CommandSign"></a>
 Allows you to edit a sign  
@@ -1179,12 +1189,12 @@ Permission: `ftc.admin`
 ```
 
 # /hologram <a name="net_forthecrown_commands_admin_CommandHologram"></a>
-An FTC command  
+An FTC command (default description)  
   
 Permission: `ftc.admin`  
 
 # /playertime <a name="net_forthecrown_commands_admin_CommandPlayerTime"></a>
-An FTC command  
+An FTC command (default description)  
   
 Permission: `ftc.admin`  
 Aliases: `ptime`  
@@ -1235,7 +1245,7 @@ Aliases: `script`
 ```
 
 # /resourceworld <a name="net_forthecrown_commands_admin_CommandResourceWorld"></a>
-An FTC command  
+An FTC command (default description)  
   
 Permission: `ftc.admin`  
 Aliases: `rw`  
@@ -1246,7 +1256,7 @@ Ignore this command
 Permission: `ftc.commands.StructFunction`  
 # User <a name="net_forthecrown_commands_user"></a>
 # /user_titles <a name="net_forthecrown_commands_user_UserTitlesNode"></a>
-An FTC command  
+An FTC command (default description)  
   
 Permission: `ftc.admin`  
 ## Usages
@@ -1278,7 +1288,7 @@ Permission: `ftc.admin`
 ```
 
 # /user_earnings <a name="net_forthecrown_commands_user_UserEarningsNode"></a>
-An FTC command  
+An FTC command (default description)  
   
 Permission: `ftc.admin`  
 Aliases: `userearnings`  
@@ -1316,7 +1326,7 @@ Aliases: `userearnings`
 ```
 
 # /user_timestamps <a name="net_forthecrown_commands_user_UserTimeNode"></a>
-An FTC command  
+An FTC command (default description)  
   
 Permission: `ftc.admin`  
 ## Usages
@@ -1339,7 +1349,7 @@ Permission: `ftc.admin`
 ```
 
 # /user_tab <a name="net_forthecrown_commands_user_UserTabNode"></a>
-An FTC command  
+An FTC command (default description)  
   
 Permission: `ftc.admin`  
 ## Usages
@@ -1355,7 +1365,7 @@ Permission: `ftc.admin`
 ```
 
 # /user_cosmetics <a name="net_forthecrown_commands_user_UserCosmeticsNode"></a>
-An FTC command  
+An FTC command (default description)  
   
 Permission: `ftc.admin`  
 Aliases: `user_effects`, `usercosmetics`, `usereffects`  
@@ -1384,7 +1394,7 @@ Aliases: `user_effects`, `usercosmetics`, `usereffects`
 ```
 
 # /ftcuser <a name="net_forthecrown_commands_user_UserCommands$UserCommand"></a>
-An FTC command  
+An FTC command (default description)  
   
 Permission: `ftc.admin`  
 Aliases: `users`, `user`  
@@ -1595,6 +1605,11 @@ Pardons a user, if they've been Banned
   
 Permission: `ftc.punish.ban`  
 Aliases: `pardon`, `pardonban`  
+## Usages
+```yaml
+/unban <user>
+# Pardons a <user>
+```
 
 # /kick <a name="net_forthecrown_commands_punish_PunishmentCommand$CommandKick"></a>
 Punishes a user with a Kick  
@@ -1626,11 +1641,27 @@ Aliases: `banip`, `fbanip`, `fipban`
 Shows all admin notes of a player  
   
 Permission: `ftc.punish.notes`  
+## Usages
+```yaml
+/notes <user>
+# Views a <user>'s staff notes
+
+/notes <user> add <text>
+# Adds a staff note to a <user>
+
+/notes <user> remove <index>
+# Removes a staff note from a <user>
+```
 
 # /smite <a name="net_forthecrown_commands_punish_CommandSmite"></a>
 Smites a user lol. This command will deal damage  
   
 Permission: `ftc.admin`  
+## Usages
+```yaml
+/smite <user>
+# Smites a <user>
+```
 
 # /jail <a name="net_forthecrown_commands_punish_CommandJail"></a>
 Jails a user  
@@ -1648,42 +1679,77 @@ Permission: `ftc.punish.jail`
 Seperates/unseparates 2 players  
   
 Permission: `ftc.punish.separate`  
+## Usages
+```yaml
+/seperate <user 1> <user 2>
+# Separates/unseparates 2 players
+```
 
 # /unbanip <a name="net_forthecrown_commands_punish_PardonCommand"></a>
 Pardons a user, if they've been IpBanned  
   
 Permission: `ftc.punish.banip`  
 Aliases: `pardonip`, `ippardon`, `pardonipban`  
+## Usages
+```yaml
+/unbanip <user>
+# Pardons a <user>
+```
 
 # /punish <a name="net_forthecrown_commands_punish_CommandPunish"></a>
 Opens the punishment menu for a specific user  
   
 Permission: `ftc.commands.Punish`  
 Aliases: `p`  
+## Usages
+```yaml
+/punish
+# Opens the punishment menu for a specific user
+```
 
 # /jails <a name="net_forthecrown_commands_punish_CommandJails"></a>
 Lists all jails  
   
 Permission: `ftc.punish.jail`  
 Aliases: `jaillist`, `listjails`  
+## Usages
+```yaml
+/jails
+# Lists all jails
+```
 
 # /unsoftmute <a name="net_forthecrown_commands_punish_PardonCommand"></a>
 Pardons a user, if they've been SoftMuted  
   
 Permission: `ftc.punish.softmute`  
 Aliases: `pardonsoftmute`  
+## Usages
+```yaml
+/unsoftmute <user>
+# Pardons a <user>
+```
 
 # /unjail <a name="net_forthecrown_commands_punish_PardonCommand"></a>
 Pardons a user, if they've been Jailed  
   
 Permission: `ftc.punish.jail`  
 Aliases: `pardonjail`  
+## Usages
+```yaml
+/unjail <user>
+# Pardons a <user>
+```
 
 # /unmute <a name="net_forthecrown_commands_punish_PardonCommand"></a>
 Pardons a user, if they've been Muted  
   
 Permission: `ftc.punish.mute`  
 Aliases: `pardonmute`  
+## Usages
+```yaml
+/unmute <user>
+# Pardons a <user>
+```
 
 # /softmute <a name="net_forthecrown_commands_punish_PunishmentCommand"></a>
 Punishes a user with a SoftMute  
@@ -1698,7 +1764,7 @@ Permission: `ftc.punish.softmute`
 ```
 # Item <a name="net_forthecrown_commands_item"></a>
 # /itemname <a name="net_forthecrown_commands_item_ItemNameNode"></a>
-An FTC command  
+An FTC command (default description)  
   
 Permission: `ftc.admin`  
 Aliases: `nameitem`, `renameitem`, `itemrename`  
@@ -1712,13 +1778,13 @@ Aliases: `nameitem`, `renameitem`, `itemrename`
 ```
 
 # /items <a name="net_forthecrown_commands_item_ItemModCommands$ItemStacksCommand"></a>
-An FTC command  
+An FTC command (default description)  
   
 Permission: `ftc.admin`  
 Aliases: `itemstacks`, `itemstack`, `item`  
 ## Usages
 ```yaml
-/items enchant <enchantment> [level: number(1..)]
+/items enchant <enchantment> [<level: number(1..)>]
 # Applies the <enchantment> to your held item
 # with [level]. If [level] is not given, then
 # a level of 1 is used.
@@ -1778,12 +1844,12 @@ Aliases: `itemstacks`, `itemstack`, `item`
 ```
 
 # /enchant <a name="net_forthecrown_commands_item_EnchantmentNode"></a>
-An FTC command  
+An FTC command (default description)  
   
 Permission: `ftc.admin`  
 ## Usages
 ```yaml
-/enchant <enchantment> [level: number(1..)]
+/enchant <enchantment> [<level: number(1..)>]
 # Applies the <enchantment> to your held item
 # with [level]. If [level] is not given, then
 # a level of 1 is used.
@@ -1795,7 +1861,7 @@ Permission: `ftc.admin`
 ```
 
 # /lore <a name="net_forthecrown_commands_item_ItemLoreNode"></a>
-An FTC command  
+An FTC command (default description)  
   
 Permission: `ftc.admin`  
 Aliases: `itemlore`, `lores`, `itemlores`  
@@ -1818,7 +1884,7 @@ Aliases: `itemlore`, `lores`, `itemlores`
 ```
 
 # /item_data <a name="net_forthecrown_commands_item_ItemDataNode"></a>
-An FTC command  
+An FTC command (default description)  
   
 Permission: `ftc.admin`  
 Aliases: `item_tags`, `itemnbt`, `itemdata`, `itemtags`  
@@ -1839,7 +1905,7 @@ Aliases: `item_tags`, `itemnbt`, `itemdata`, `itemtags`
 ```
 
 # /item_attribute_modifiers <a name="net_forthecrown_commands_item_ItemAttributeNode"></a>
-An FTC command  
+An FTC command (default description)  
   
 Permission: `ftc.admin`  
 ## Usages
@@ -1965,7 +2031,7 @@ Aliases: `markets`, `shops`
 # block above you and the direction being the
 # direction you're facing
 
-/market <shop name> entrances add <notice: x,y,z> <sign: x,y,z> [direction]
+/market <shop name> entrances add <notice: x,y,z> <sign: x,y,z> [<direction>]
 # Adds a shop entrance with the given parameters
 # If [direction] is not set, uses your direction
 
@@ -2004,7 +2070,7 @@ Permission: `ftc.admin`
 Aliases: `seemuted`, `see_muted`  
 
 # /playtime <a name="net_forthecrown_commands_UserMapCommand"></a>
-An FTC command  
+An FTC command (default description)  
   
 Permission: `ftc.commands.playtime`  
 ## Usages
@@ -2049,13 +2115,13 @@ Aliases: `nearby`
 /near <radius: number(1..100,000)>
 # Shows all players with a <radius>
 
-/near <user> [radius: number(1..100,000)]
+/near <user> [<radius: number(1..100,000)>]
 # Shows all players near to a <user>
 # and within an optional [range]
 ```
 
 # /gemtop <a name="net_forthecrown_commands_UserMapTopCommand"></a>
-An FTC command  
+An FTC command (default description)  
   
 Permission: `ftc.commands.gemtop`  
 Aliases: `topgems`  
@@ -2064,7 +2130,7 @@ Aliases: `topgems`
 /gemtop
 # Shows you the Gem Top
 
-/gemtop <page> [page size: number(5..20)]
+/gemtop <page> [<page size: number(5..20)>]
 # Shows you the Gem Top on <page>
 # If [page size] is not set, then it defaults to 10
 ```
@@ -2105,7 +2171,7 @@ Permission: `ftc.default`
 Aliases: `ridingtoggle`, `playerriding`  
 
 # /topvoters <a name="net_forthecrown_commands_UserMapTopCommand"></a>
-An FTC command  
+An FTC command (default description)  
   
 Permission: `ftc.commands.topvoters`  
 Aliases: `votetop`  
@@ -2114,7 +2180,7 @@ Aliases: `votetop`
 /topvoters
 # Shows you the Top voters
 
-/topvoters <page> [page size: number(5..20)]
+/topvoters <page> [<page size: number(5..20)>]
 # Shows you the Top voters on <page>
 # If [page size] is not set, then it defaults to 10
 ```
@@ -2166,7 +2232,7 @@ Toggles flying
 Permission: `ftc.admin`  
 
 # /votes <a name="net_forthecrown_commands_UserMapCommand"></a>
-An FTC command  
+An FTC command (default description)  
   
 Permission: `ftc.commands.votes`  
 ## Usages
@@ -2261,7 +2327,7 @@ Aliases: `er`, `ereply`, `respond`, `r`
 ```
 
 # /guildtop <a name="net_forthecrown_commands_UserMapTopCommand"></a>
-An FTC command  
+An FTC command (default description)  
   
 Permission: `ftc.commands.guildtop`  
 Aliases: `topguilds`, `gtop`  
@@ -2270,7 +2336,7 @@ Aliases: `topguilds`, `gtop`
 /guildtop
 # Shows you the Top by Guild Exp
 
-/guildtop <page> [page size: number(5..20)]
+/guildtop <page> [<page size: number(5..20)>]
 # Shows you the Top by Guild Exp on <page>
 # If [page size] is not set, then it defaults to 10
 ```
@@ -2386,7 +2452,7 @@ Aliases: `away`
 ```
 
 # /baltop <a name="net_forthecrown_commands_UserMapTopCommand"></a>
-An FTC command  
+An FTC command (default description)  
   
 Permission: `ftc.commands.baltop`  
 Aliases: `balancetop`, `banktop`, `topbals`, `topbalances`  
@@ -2395,13 +2461,13 @@ Aliases: `balancetop`, `banktop`, `topbals`, `topbalances`
 /baltop
 # Shows you the Top balances
 
-/baltop <page> [page size: number(5..20)]
+/baltop <page> [<page size: number(5..20)>]
 # Shows you the Top balances on <page>
 # If [page size] is not set, then it defaults to 10
 ```
 
 # /balance <a name="net_forthecrown_commands_UserMapCommand"></a>
-An FTC command  
+An FTC command (default description)  
   
 Permission: `ftc.commands.balance`  
 Aliases: `bal`, `bank`, `cash`, `money`, `ebal`  
@@ -2447,7 +2513,7 @@ Permission: `ftc.commands.suicide`
 ```
 
 # /setspawn <a name="net_forthecrown_commands_CommandSetSpawn"></a>
-An FTC command  
+An FTC command (default description)  
   
 Permission: `ftc.admin`  
 ## Usages
@@ -2466,7 +2532,7 @@ Permission: `ftc.admin`
 ```
 
 # /gems <a name="net_forthecrown_commands_UserMapCommand"></a>
-An FTC command  
+An FTC command (default description)  
   
 Permission: `ftc.commands.gems`  
 ## Usages
@@ -2548,12 +2614,12 @@ Permission: `ftc.commands.ignoreac`
 Aliases: `ignorebroadcasts`, `ignorebc`, `ignoreannouncements`  
 
 # /mail <a name="net_forthecrown_commands_CommandMail"></a>
-Does mail stuff, idk  
+Lets you send, read and claim items from mail  
   
 Permission: `ftc.mail`  
 ## Usages
 ```yaml
-/mail [page] [page size: number(5..20)]
+/mail [<page>] [<page size: number(5..20)>]
 # Shows you your mail, page and page
 # size are optional arguments
 
@@ -2574,7 +2640,7 @@ Permission: `ftc.mail`
 # This will mostly not be needed, as
 # the [claim] button will do this for you
 
-/mail read_other <user> [page] [page size: number(5..20)]
+/mail read_other <user> [<page>] [<page size: number(5..20)>]
 # Reads a user's mail
 
 /mail clear <user>
@@ -2614,7 +2680,7 @@ Aliases: `options`
 ```
 
 # /playtimetop <a name="net_forthecrown_commands_UserMapTopCommand"></a>
-An FTC command  
+An FTC command (default description)  
   
 Permission: `ftc.commands.playtimetop`  
 Aliases: `nolifetop`, `topplayers`  
@@ -2623,7 +2689,7 @@ Aliases: `nolifetop`, `topplayers`
 /playtimetop
 # Shows you the Top by playtime
 
-/playtimetop <page> [page size: number(5..20)]
+/playtimetop <page> [<page size: number(5..20)>]
 # Shows you the Top by playtime on <page>
 # If [page size] is not set, then it defaults to 10
 ```
@@ -2675,7 +2741,7 @@ Permission: `ftc.challenges`
 /challenges list_active
 # Lists all active challenges
 
-/challenges give_points <challenge> <player> [points]
+/challenges give_points <challenge> <player> [<points: number(1..)>]
 # Gives [points] for a <challenge> to a <player>
 # If [points] is not set, defaults to 1
 
@@ -2687,7 +2753,7 @@ Permission: `ftc.challenges`
 # Completes all active challenges in a <category> for a
 # <user>
 
-/challenges reset [category]
+/challenges reset [<category>]
 # Resets all challenges in a [category]. If a [category] is
 # not set, it resets all categories
 
@@ -2715,11 +2781,11 @@ Permission: `ftc.challenges`
 # shulkers inside chests have their contents added, not the
 # shulker itself
 
-/challenges items <challenge> set_active [item]
+/challenges items <challenge> set_active [<item>]
 # Sets an [item] to be a <challenge>'s active item
 # If [item] is not set, then your held item is used
 
-/challenges items <challenge> add [item]
+/challenges items <challenge> add [<item>]
 # Adds an [item] to a <challenge>'s item list
 # If [item] is not set, then your held item is used
 ```
@@ -2812,7 +2878,7 @@ Permission: `ftc.default`
 # This command only works at spawn or
 # in the Resource World
 
-/wild <entities> [world]
+/wild <entities> [<world>]
 # Teleports a <player> into the wilderness
 # in a [world]. If [world] is not set, then
 # the user is teleported in their own world
@@ -2867,45 +2933,45 @@ Permission: `ftc.marry`
 Aliases: `marryc`, `marriagec`, `mc`, `mchat`  
 # Usables <a name="net_forthecrown_commands_usables"></a>
 # /warps <a name="net_forthecrown_commands_usables_CommandUseCmdList"></a>
-An FTC command  
+An FTC command (default description)  
   
 Permission: `ftc.commands.warps`  
 Aliases: `warplist`  
 
 # /kits <a name="net_forthecrown_commands_usables_CommandUseCmdList"></a>
-An FTC command  
+An FTC command (default description)  
   
 Permission: `ftc.commands.kits`  
 Aliases: `kitlist`  
 
 # /warp <a name="net_forthecrown_commands_usables_UseCmdCommand$WarpCommand"></a>
-An FTC command  
+An FTC command (default description)  
   
 Permission: `ftc.commands.warp`  
 
 # /kit <a name="net_forthecrown_commands_usables_UseCmdCommand$KitCommand"></a>
-An FTC command  
+An FTC command (default description)  
   
 Permission: `ftc.commands.kit`  
 
 # /area_triggers <a name="net_forthecrown_commands_usables_TriggerNode"></a>
-An FTC command  
+An FTC command (default description)  
   
 Permission: `ftc.usables`  
 Aliases: `usable_triggers`, `triggers`  
 
 # /usable_block <a name="net_forthecrown_commands_usables_UsableBlockNode"></a>
-An FTC command  
+An FTC command (default description)  
   
 Permission: `ftc.usables`  
 
 # /usable_entity <a name="net_forthecrown_commands_usables_UsableEntityNode"></a>
-An FTC command  
+An FTC command (default description)  
   
 Permission: `ftc.usables`  
 
 # /interactable <a name="net_forthecrown_commands_usables_InteractableCommands$CommandInteractable"></a>
-An FTC command  
+An FTC command (default description)  
   
 Permission: `ftc.admin`  
 Aliases: `usable`  
@@ -2955,12 +3021,12 @@ Aliases: `homepole`, `homepost`
 ```
 
 # /waypoints <a name="net_forthecrown_commands_waypoint_CommandWaypoints"></a>
-An FTC command  
+An FTC command (default description)  
   
 Permission: `ftc.waypoints.admin`  
 ## Usages
 ```yaml
-/waypoints <waypoint> move [pos: x, y, z]
+/waypoints <waypoint> move [<pos: x, y, z>]
 # Moves a waypoint. If [pos] is not set, then
 # the waypoint is moved to where you're standing
 
@@ -3003,22 +3069,22 @@ Aliases: `v`, `vr`, `visitregion`
 ```
 # Test <a name="net_forthecrown_commands_test"></a>
 # /ftctest <a name="net_forthecrown_commands_test_CommandFtcTest"></a>
-An FTC command  
+An FTC command (default description)  
   
 Permission: `ftc.commands.FtcTest`  
 
 # /boundsdraw <a name="net_forthecrown_commands_test_CommandBoundsDraw"></a>
-An FTC command  
+An FTC command (default description)  
   
 Permission: `ftc.commands.BoundsDraw`  
 # Click <a name="net_forthecrown_commands_click"></a>
 # /clickable_text <a name="net_forthecrown_commands_click_CommandClickableText"></a>
-An FTC command  
+An FTC command (default description)  
   
 Permission: `ftc.default`  
 # Emotes <a name="net_forthecrown_commands_emotes"></a>
 # /pog <a name="net_forthecrown_commands_emotes_EmotePog"></a>
-An FTC command  
+An FTC command (default description)  
   
 Permission: `ftc.emotes.pog`  
 Aliases: `pgo`, `poggers`, `pogchamp`, `pogo`  
@@ -3076,7 +3142,7 @@ Permission: `ftc.emotes.hug`
 ```
 
 # /pet <a name="net_forthecrown_commands_emotes_EmotePet"></a>
-An FTC command  
+An FTC command (default description)  
   
 Permission: `ftc.emotes`  
 ## Usages
@@ -3120,12 +3186,22 @@ Shows some basic info about the Bank
   
 Permission: `ftc.commands.help`  
 Aliases: `bankhelp`, `helpbank`  
+## Usages
+```yaml
+/bank
+# An FTC command
+```
 
 # /shophelp <a name="net_forthecrown_commands_help_HelpCommand$HelpShop"></a>
 Shows info on creating shops  
   
 Permission: `ftc.commands.help`  
 Aliases: `helpshop`  
+## Usages
+```yaml
+/shophelp
+# An FTC command
+```
 
 # /findpost <a name="net_forthecrown_commands_help_HelpCommand$HelpFindPost"></a>
 Shows you the nearest region pole.  
@@ -3137,6 +3213,11 @@ Aliases: `findpole`, `findwaypoint`
 Shows you the server's rules  
   
 Permission: `ftc.commands.help`  
+## Usages
+```yaml
+/rules
+# An FTC command
+```
 
 # /discord <a name="net_forthecrown_commands_help_HelpCommand$HelpDiscord"></a>
 Gives you the servers discord link.  
@@ -3148,17 +3229,32 @@ Displays info for region poles.
   
 Permission: `ftc.commands.help`  
 Aliases: `polehelp`  
+## Usages
+```yaml
+/posthelp
+# An FTC command
+```
 
 # /ip <a name="net_forthecrown_commands_help_HelpCommand$HelpIp"></a>
 Shows the server's IP  
   
 Permission: `ftc.default`  
+## Usages
+```yaml
+/ip
+# An FTC command
+```
 
 # /map <a name="net_forthecrown_commands_help_HelpCommand$HelpMap"></a>
 Shows the dynmap link  
   
 Permission: `ftc.commands.help`  
 Aliases: `worldmap`  
+## Usages
+```yaml
+/map
+# An FTC command
+```
 
 # /help <a name="net_forthecrown_commands_help_CommandHelp"></a>
 Displays help information  
@@ -3170,11 +3266,11 @@ Aliases: `?`
 /help
 # Displays all help info
 
-/help <topic> [page: number(1..)] [page size: number(5..20)]
+/help <topic> [<page: number(1..)>] [<page size: number(5..20)>]
 # Queries information for a specific topic.
 # [page] optionally displays the specific page of information
 
-/help '' [page: number(1..)] [page size: number(5..20)]
+/help '' [<page: number(1..)>] [<page size: number(5..20)>]
 # Displays a specific page of all help info.
 ```
 
@@ -3185,6 +3281,6 @@ Permission: `ftc.commands.help`
 
 # Metadata
 This is an auto-generated command documentation file generated by the FTC plugin.  
-Date: `Thu Jan 05 02:05:44 EET 2023`  
+Date: `Thu Jan 05 03:03:18 EET 2023`  
 Plugin version: `1.19.3-1634`  
 Total commands: 220
