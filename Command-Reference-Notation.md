@@ -10,7 +10,7 @@ however. The following command documentation will use this syntax:
 | plain text | Requires the literal text to be entered |
 | \<argumentName: type> or \<argumentName> | A required argument, the 'type' is not always required, as sometimes it can be inferred by the reader |
 | [entry] | A literal value may optionally be given |
-| [\<entry: type>] or [\<entry>] | An argument value may optionally be given |
+| [\<entry: type>] or [\<entry>] | An argument value, may optionally be given |
 | \<first \| second> | (Required) Choose 1 of the literal values |
 | [first \| second] | (Optional) Choose 1 of the literal values |
 
