@@ -8,36 +8,18 @@ however. The following command documentation will use this syntax:
 | Syntax | Meaning |
 |--|--|
 | plain text | Requires the literal text to be entered |
-| \<argumentName: type> | A required argument, with the set type |
+| \<argumentName: type> or \<argumentName> | A required argument, the 'type' is not always required, as sometimes it can be inferred by the reader |
 | [entry] | A literal value may optionally be given |
-| [entry: type] | An argument value may optionally be given |
+| [\<entry: type>] or [\<entry>] | An argument value may optionally be given |
 | \<first \| second> | (Required) Choose 1 of the literal values |
 | [first \| second] | (Optional) Choose 1 of the literal values |
-  
-For example, the `/pay` command in this notation would look like this:
+
+Using the above table as a guide, we can, for example, document the 
+`/pay` command like so:
+```txt
+/pay <players> <amount: number(1..)> [<message>]
 ```
-/pay <targets: players> <amount: number> [message: text]
-```
-- `/pay` is the command's literal text label
-- `<targets: players>` are the user(s) who will receive money from the command,
-  this can be either a user's name or a target selector like `@a` (all players) 
-  or `@r` (random player)
-- `<amount: number>` The number of rhines being given to each target player.
-- `[message: text]` An optional argument that allows you to append a message 
-  onto the 'pay received' message for all the target users
-
-# Documentation entries
-Documentation entries will use the following template as a basis:
-
-## `/balance`
-### Metadata
-Permission: `permissions.name.here`  
-Aliases: `alias` `command` `list`  
-Description: `Command description`
-### Arguments
-**`/foo <bar: type>`**:  
-> Documentation notes about the above argument  
-> More documentation
-
-**`/foo bar`**:
-> Yes yes, this is a very cool command  
+- `/pay` is the command's label
+- `<players>` are the player(s) who will be the target(s) of the command. a 'type' doesn't have to be specified here, as anyone can infer that the command requires us to enter a player's name, or a target selector like `@a`
+- `<amount: number(1..)>` The amount of rhines that will be sent to the target(s), here, a type is given for clarity, stating that it requires a number in a range of `[1..]`, aka, above or equal to 1
+- `[<message>]` An optional message, like with `<players>` readers can infer that a message is simply any string with color codes or emotes in it.
