@@ -1,3 +1,5 @@
+# Player Wiki
+
 # Dev Wiki
 ## Challenges
 - [Challenges](challenges)
