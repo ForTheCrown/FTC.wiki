@@ -1,12 +1,12 @@
 # Player Wiki
-## Commands
-- [Notation syntax](CommandNotation)
-- [Commands](Commands)
+- Commands
+    - [Notation syntax](CommandNotation)
+    - [Commands](Commands)
 
 # Dev Wiki
-## Challenges
-- [Challenges](challenges)
-## Scripts
-- [Scripting](Scripting)  
-- [Task Scheduling](Task-Scheduling)
-- [Event Listeners](https://github.com/ForTheCrown/FTC/wiki/Listening-to-Events)
+- Challenges
+    - [Challenges](challenges)
+- Scripts
+    - [Scripting](Scripting)  
+    - [Task Scheduling](Task-Scheduling)
+    - [Event Listeners](https://github.com/ForTheCrown/FTC/wiki/Listening-to-Events)
