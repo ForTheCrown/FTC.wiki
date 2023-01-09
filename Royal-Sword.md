@@ -56,8 +56,7 @@ Upgrades:
 - +3 Attack damage
 
 ## Rank 5
-Goals:
-- Kill 100 Snowmen
+Goal: Kill 100 Snowmen
 
 ## Rank 6
 To ascend past this rank, you will have to buy Tier 1 from
