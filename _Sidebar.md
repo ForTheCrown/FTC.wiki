@@ -1,5 +1,5 @@
 # Player Wiki
-- [RoyalSword](#Royal-Sword)
+- [RoyalSword](Royal-Sword)
 - Commands
     - [Notation syntax](CommandNotation)
     - [Commands](Commands)
