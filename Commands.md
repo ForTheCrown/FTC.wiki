@@ -196,8 +196,6 @@
     - /marrydeny
     - /marriagechat
 12. [Usables](#net_forthecrown_commands_usables)
-    - /warps
-    - /kits
     - /warp
     - /kit
     - /area_triggers
@@ -211,12 +209,7 @@
     - /waypoints
     - /movein
     - /visit
-14. [Test](#net_forthecrown_commands_test)
-    - /ftctest
-    - /boundsdraw
-15. [Click](#net_forthecrown_commands_click)
-    - /clickable_text
-16. [Emotes](#net_forthecrown_commands_emotes)
+14. [Emotes](#net_forthecrown_commands_emotes)
     - /pog
     - /jingle
     - /scare
@@ -225,7 +218,7 @@
     - /pet
     - /mwah
     - /poke
-17. [Help](#net_forthecrown_commands_help)
+15. [Help](#net_forthecrown_commands_help)
     - /bank
     - /shophelp
     - /findpost
@@ -650,6 +643,9 @@ Aliases: `removehome`, `remhome`, `yeethome`, `delhome`
 
 /deletehome <home>
 # Deletes <home>
+
+/deletehome <player>:<home>
+# Deletes a <player>'s <home>
 ```
 
 # /homelist <a name="net_forthecrown_commands_home_CommandHomeList"></a>
@@ -1815,8 +1811,13 @@ Aliases: `itemstacks`, `itemstack`, `item`
 /items name -clear
 # Clears the name of the item you're holding
 
-/items data view
+/items data view [<nbt pat>]
 # Displays the item's data
+# If <nbt path> is set, then it'll only display the data
+# at that path, otherwise the entire item's NBT is shown
+
+/items data give_command
+# Creates a /give command for the item you're holding
 
 /items data merge <compound tag>
 # Merges the <compound tag> into the item's tag
@@ -1890,8 +1891,13 @@ Permission: `ftc.admin`
 Aliases: `item_tags`, `itemnbt`, `itemdata`, `itemtags`  
 ## Usages
 ```yaml
-/item_data view
+/item_data view [<nbt pat>]
 # Displays the item's data
+# If <nbt path> is set, then it'll only display the data
+# at that path, otherwise the entire item's NBT is shown
+
+/item_data give_command
+# Creates a /give command for the item you're holding
 
 /item_data merge <compound tag>
 # Merges the <compound tag> into the item's tag
@@ -1930,6 +1936,11 @@ Unmerges the shop you own with the shop it's merged with
   
 Permission: `ftc.markets`  
 Aliases: `marketunmerge`, `shopunmerge`, `unmergeshop`, `unmergemarket`  
+## Usages
+```yaml
+/unmerge
+# Unmerges the shop you own with the shop it's merged with
+```
 
 # /mergeshop <a name="net_forthecrown_commands_markets_CommandMergeShop"></a>
 Request to merge your shop with someone else's  
@@ -1952,6 +1963,11 @@ Makes you unclaim your shop in Hazelguard
   
 Permission: `ftc.markets`  
 Aliases: `unclaimmarket`  
+## Usages
+```yaml
+/unclaimshop
+# Makes you unclaim your shop in Hazelguard
+```
 
 # /marketevict <a name="net_forthecrown_commands_markets_CommandMarketWarning"></a>
 Issues/revokes a shop eviction  
@@ -1976,7 +1992,7 @@ Aliases: `shopuntrust`, `markettrust`, `marketuntrust`
 ## Usages
 ```yaml
 /shoptrust <user>
-# Trusts/untrusts the given user
+# Trusts/untrusts a <user>
 ```
 
 # /marketediting <a name="net_forthecrown_commands_markets_CommandMarketEditing"></a>
@@ -1984,12 +2000,22 @@ Allows/disallows shop members to edit sign shops in your shop
   
 Permission: `ftc.markets`  
 Aliases: `toggleshopediting`, `togglemarketediting`  
+## Usages
+```yaml
+/marketediting
+# Allows/disallows shop members to edit sign shops in your shop
+```
 
 # /transfershop <a name="net_forthecrown_commands_markets_CommandTransferShop"></a>
 Transfers a player's shop in Hazelguard to another player  
   
 Permission: `ftc.markets`  
 Aliases: `transfermarket`, `shoptransfer`, `markettransfer`  
+## Usages
+```yaml
+/transfershop <user>
+# Transfers the shop you own to a <user>
+```
 
 # /market <a name="net_forthecrown_commands_markets_CommandMarket"></a>
 General purpose commands to manage markets  
@@ -2068,6 +2094,14 @@ Toggles spying on people's muted messages
   
 Permission: `ftc.admin`  
 Aliases: `seemuted`, `see_muted`  
+## Usages
+```yaml
+/eavesdrop_muted
+# Toggles spying on people's muted messages
+
+/eavesdrop_muted <player>
+# Toggles eavesDrop_muted for a <player>
+```
 
 # /playtime <a name="net_forthecrown_commands_UserMapCommand"></a>
 An FTC command (default description)  
@@ -2163,12 +2197,28 @@ Permission: `ftc.commands.cartography`
 Toggles others being able to see you on dynmap  
   
 Permission: `ftc.default`  
+## Usages
+```yaml
+/dynmaptoggle
+# Toggles others being able to see you on dynmap
+
+/dynmaptoggle <player>
+# Toggles dynmapHide for a <player>
+```
 
 # /playerridingtoggle <a name="net_forthecrown_commands_ToggleCommand$2"></a>
 Toggles being able to ride other players  
   
 Permission: `ftc.default`  
 Aliases: `ridingtoggle`, `playerriding`  
+## Usages
+```yaml
+/playerridingtoggle
+# Toggles being able to ride other players
+
+/playerridingtoggle <player>
+# Toggles playerRiding for a <player>
+```
 
 # /topvoters <a name="net_forthecrown_commands_UserMapTopCommand"></a>
 An FTC command (default description)  
@@ -2230,6 +2280,14 @@ Aliases: `ec`, `echest`
 Toggles flying  
   
 Permission: `ftc.admin`  
+## Usages
+```yaml
+/fly
+# Toggles flying
+
+/fly <player>
+# Toggles flying for a <player>
+```
 
 # /votes <a name="net_forthecrown_commands_UserMapCommand"></a>
 An FTC command (default description)  
@@ -2261,6 +2319,14 @@ Toggles all your messages going to marriage chat
   
 Permission: `ftc.marry`  
 Aliases: `mchattoggle`, `mct`, `mctoggle`  
+## Usages
+```yaml
+/marriagechattoggle
+# Toggles all your messages going to marriage chat
+
+/marriagechattoggle <player>
+# Toggles marriageChatToggle for a <player>
+```
 
 # /deathtop <a name="net_forthecrown_commands_CommandLeaderboard"></a>
 Shows you an objective's leaderboard on the side of your screen  
@@ -2322,7 +2388,7 @@ Aliases: `er`, `ereply`, `respond`, `r`
 ## Usages
 ```yaml
 /reply <message>
-# Sends <message> to the last person that
+# Sends a <message> to the last person that
 # messaged you / you messaged.
 ```
 
@@ -2355,18 +2421,42 @@ Permission: `ftc.commands.grindstone`
 Toggles being able to pay and be payed  
   
 Permission: `ftc.commands.pay.toggle`  
+## Usages
+```yaml
+/paytoggle
+# Toggles being able to pay and be payed
+
+/paytoggle <player>
+# Toggles paying for a <player>
+```
 
 # /marrytoggle <a name="net_forthecrown_commands_ToggleCommand"></a>
 Toggles being able to marry and have people send you proposals  
   
 Permission: `ftc.marry`  
 Aliases: `togglemarry`  
+## Usages
+```yaml
+/marrytoggle
+# Toggles being able to marry and have people send you proposals
+
+/marrytoggle <player>
+# Toggles acceptingProposals for a <player>
+```
 
 # /profiletoggle <a name="net_forthecrown_commands_ToggleCommand"></a>
 Toggles your profile being private or public  
   
 Permission: `ftc.commands.profile`  
 Aliases: `profileprivate`, `profilepublic`  
+## Usages
+```yaml
+/profiletoggle
+# Toggles your profile being private or public
+
+/profiletoggle <player>
+# Toggles profilePrivate for a <player>
+```
 
 # /tell <a name="net_forthecrown_commands_CommandTell"></a>
 Sends a message to a player  
@@ -2385,6 +2475,14 @@ Toggles being able to invite and be invited to regions
   
 Permission: `ftc.waypoints`  
 Aliases: `allowinvites`, `denyinvites`  
+## Usages
+```yaml
+/toggleinvites
+# Toggles being able to invite and be invited to regions
+
+/toggleinvites <player>
+# Toggles regionInvites for a <player>
+```
 
 # /back <a name="net_forthecrown_commands_CommandBack"></a>
 Teleports you to your previous location  
@@ -2402,6 +2500,14 @@ Toggles seeing ranks in chat
   
 Permission: `ftc.default`  
 Aliases: `chatranks`  
+## Usages
+```yaml
+/rankchat
+# Toggles seeing ranks in chat
+
+/rankchat <player>
+# Toggles rankedNameTags for a <player>
+```
 
 # /smithingtable <a name="net_forthecrown_commands_ToolBlockCommands"></a>
 Opens the smithing table  
@@ -2419,6 +2525,14 @@ Toggles spying on people's DMs
   
 Permission: `ftc.admin`  
 Aliases: `seedms`, `see_dms`  
+## Usages
+```yaml
+/eavesdrop_dm
+# Toggles spying on people's DMs
+
+/eavesdrop_dm <player>
+# Toggles eavesDrop_dm for a <player>
+```
 
 # /ignore <a name="net_forthecrown_commands_CommandIgnore"></a>
 Makes you ignore/unignore another player  
@@ -2436,6 +2550,14 @@ Toggles seeing what people say in marriage dms
   
 Permission: `ftc.admin`  
 Aliases: `seemchat`, `seemarriage`, `see_mchat`, `see_marriage`  
+## Usages
+```yaml
+/eavesdrop_mchat
+# Toggles seeing what people say in marriage dms
+
+/eavesdrop_mchat <player>
+# Toggles eavesDrop_mChat for a <player>
+```
 
 # /afk <a name="net_forthecrown_commands_CommandAfk"></a>
 Marks or un-marks you as AFK  
@@ -2574,12 +2696,28 @@ Aliases: `sct`, `sctoggle`
 Toggles seeing guild chats  
   
 Permission: `ftc.admin`  
+## Usages
+```yaml
+/eavesdrop_gchat
+# Toggles seeing guild chats
+
+/eavesdrop_gchat <player>
+# Toggles eavesDrop_guildChat for a <player>
+```
 
 # /itembreakwarning <a name="net_forthecrown_commands_ToggleCommand"></a>
 Toggles seeing item breaking warnings  
   
 Permission: `ftc.default`  
 Aliases: `itemdurability`, `durabilitywarnings`  
+## Usages
+```yaml
+/itembreakwarning
+# Toggles seeing item breaking warnings
+
+/itembreakwarning <player>
+# Toggles durabilityAlerts for a <player>
+```
 
 # /disposal <a name="net_forthecrown_commands_CommandSelfOrUser"></a>
 Opens a menu to dispose of items for yourself or another player  
@@ -2600,18 +2738,42 @@ Toggles being able to emote to people and for people to emote at you
   
 Permission: `ftc.emotes`  
 Aliases: `emotetoggle`  
+## Usages
+```yaml
+/toggleemotes
+# Toggles being able to emote to people and for people to emote at you
+
+/toggleemotes <player>
+# Toggles emotes for a <player>
+```
 
 # /eavesdrop_signs <a name="net_forthecrown_commands_ToggleCommand"></a>
 Toggles seeing what people write on signs  
   
 Permission: `ftc.admin`  
 Aliases: `seesigns`, `see_signs`  
+## Usages
+```yaml
+/eavesdrop_signs
+# Toggles seeing what people write on signs
+
+/eavesdrop_signs <player>
+# Toggles eavesDrop_signs for a <player>
+```
 
 # /ignoreac <a name="net_forthecrown_commands_ToggleCommand"></a>
 Toggles seeing automated server announcements  
   
 Permission: `ftc.commands.ignoreac`  
 Aliases: `ignorebroadcasts`, `ignorebc`, `ignoreannouncements`  
+## Usages
+```yaml
+/ignoreac
+# Toggles seeing automated server announcements
+
+/ignoreac <player>
+# Toggles ignoringBroadcasts for a <player>
+```
 
 # /mail <a name="net_forthecrown_commands_CommandMail"></a>
 Lets you send, read and claim items from mail  
@@ -2725,6 +2887,14 @@ Toggles seeing ranks in guild chat
   
 Permission: `ftc.guild`  
 Aliases: `gcranks`, `gchatranks`  
+## Usages
+```yaml
+/guildrankchat
+# Toggles seeing ranks in guild chat
+
+/guildrankchat <player>
+# Toggles guildRankedNameTags for a <player>
+```
 
 # /challenges <a name="net_forthecrown_commands_CommandChallenges"></a>
 Opens the challenge book  
@@ -2757,37 +2927,31 @@ Permission: `ftc.challenges`
 # Resets all challenges in a [category]. If a [category] is
 # not set, it resets all categories
 
-/challenges items <challenge> list [-withNbt]
-# Lists a <challenge>'s potential items.
-# If the -withNbt flag is set, each item's NBT data will
-# also be printed.
-
-/challenges items <challenge> clear
-# Clears every item in a <challenge>'s potential item list.
-# This only clears the challenge's potential item list, it
-# does not modify the current item
-
-/challenges items <challenge> remove <index: number(1..)>
-# Removes an item from a <challenge>'s item list
-# To find the index, use '/challenges items <challenge> list'
-# This changes the challenge's potential item list, it
-# does not modify the current item
-
-/challenges items <challenge> recursively_add_items_in_faced_chest
-# Recursively adds all the items in a chest/container you're
-# looking at. This doesn't remove any existing items in a
-# <challenge>'s item list.
-# All 'nested' items, are added separately, meaning any
-# shulkers inside chests have their contents added, not the
-# shulker itself
-
 /challenges items <challenge> set_active [<item>]
 # Sets an [item] to be a <challenge>'s active item
 # If [item] is not set, then your held item is used
 
-/challenges items <challenge> add [<item>]
-# Adds an [item] to a <challenge>'s item list
-# If [item] is not set, then your held item is used
+/challenges items <challenge> reroll
+# Forces a <challenge> to re-roll it's chosen item
+
+/challenges items <challenge> chests
+# Lists all chests a <challenge> is getting items from
+# Note:
+# Chests are the 'item sources' from which item challenges
+# pick their items at random. These chests have to exist in
+# in the actual world
+
+/challenges items <challenge> chests add [<block: x,y,z>]
+# Adds a chest item source to a <challenge>
+# If <block> is not set, the block you are looking at
+# is used instead
+
+/challenges items <challenge> chests remove <index>
+# Removes a chest item source from a <challenge> at <index>
+# To find the <index> do /challenges items <challenge> chests
+
+/challenges items <challenge> chests clear
+# Clears all chest item sources from a <challenge>
 ```
 
 # /cosmetics <a name="net_forthecrown_commands_CommandCosmetics"></a>
@@ -2824,12 +2988,28 @@ Toggles god mode
   
 Permission: `ftc.admin`  
 Aliases: `god`, `togglegod`, `togglegodmode`  
+## Usages
+```yaml
+/godmode
+# Toggles god mode
+
+/godmode <player>
+# Toggles godMode for a <player>
+```
 
 # /hulksmash <a name="net_forthecrown_commands_ToggleCommand"></a>
 Toggles whether you quickly teleport to poles or hulk smash onto them  
   
 Permission: `ftc.waypoints`  
 Aliases: `togglehulk`, `togglehulksmash`  
+## Usages
+```yaml
+/hulksmash
+# Toggles whether you quickly teleport to poles or hulk smash onto them
+
+/hulksmash <player>
+# Toggles hulkSmashing for a <player>
+```
 
 # /say <a name="net_forthecrown_commands_CommandSay"></a>
 Says a message in chat  
@@ -2841,6 +3021,14 @@ Toggles all chat messages being sent to /gc
   
 Permission: `ftc.guild`  
 Aliases: `gct`, `gctoggle`  
+## Usages
+```yaml
+/toggleguildchat
+# Toggles all chat messages being sent to /gc
+
+/toggleguildchat <player>
+# Toggles guildChatToggled for a <player>
+```
 
 # /ignorelist <a name="net_forthecrown_commands_CommandIgnoreList"></a>
 Displays all the ignored players  
@@ -2861,6 +3049,14 @@ Toggles being able to tpa to people
   
 Permission: `ftc.commands.tpa`  
 Aliases: `toggletpa`  
+## Usages
+```yaml
+/tpatoggle
+# Toggles being able to tpa to people
+
+/tpatoggle <player>
+# Toggles tpa for a <player>
+```
 
 # /crowntop <a name="net_forthecrown_commands_CommandLeaderboard$1"></a>
 Shows you an objective's leaderboard on the side of your screen  
@@ -2881,7 +3077,7 @@ Permission: `ftc.default`
 /wild <entities> [<world>]
 # Teleports a <player> into the wilderness
 # in a [world]. If [world] is not set, then
-# the user is teleported in their own world
+# the <entities> is teleported in their own world
 ```
 # Marriage <a name="net_forthecrown_commands_marriage"></a>
 # /marry <a name="net_forthecrown_commands_marriage_CommandMarry"></a>
@@ -2931,28 +3127,37 @@ Chat with your spouse privately
   
 Permission: `ftc.marry`  
 Aliases: `marryc`, `marriagec`, `mc`, `mchat`  
+## Usages
+```yaml
+/marriagechat <message>
+# Chats with your spouse
+```
 # Usables <a name="net_forthecrown_commands_usables"></a>
-# /warps <a name="net_forthecrown_commands_usables_CommandUseCmdList"></a>
-An FTC command (default description)  
-  
-Permission: `ftc.commands.warps`  
-Aliases: `warplist`  
-
-# /kits <a name="net_forthecrown_commands_usables_CommandUseCmdList"></a>
-An FTC command (default description)  
-  
-Permission: `ftc.commands.kits`  
-Aliases: `kitlist`  
-
 # /warp <a name="net_forthecrown_commands_usables_UseCmdCommand$WarpCommand"></a>
 An FTC command (default description)  
   
 Permission: `ftc.commands.warp`  
+## Usages
+```yaml
+/warp
+# Lists all warps
+
+/warp create <name>
+# Creates a new warp
+```
 
 # /kit <a name="net_forthecrown_commands_usables_UseCmdCommand$KitCommand"></a>
 An FTC command (default description)  
   
 Permission: `ftc.commands.kit`  
+## Usages
+```yaml
+/kit
+# Lists all kits
+
+/kit create <name>
+# Creates a new kit
+```
 
 # /area_triggers <a name="net_forthecrown_commands_usables_TriggerNode"></a>
 An FTC command (default description)  
@@ -3067,21 +3272,6 @@ Aliases: `v`, `vr`, `visitregion`
 /visit <waypoint name>
 # Visits a teleport <waypoint>
 ```
-# Test <a name="net_forthecrown_commands_test"></a>
-# /ftctest <a name="net_forthecrown_commands_test_CommandFtcTest"></a>
-An FTC command (default description)  
-  
-Permission: `ftc.commands.FtcTest`  
-
-# /boundsdraw <a name="net_forthecrown_commands_test_CommandBoundsDraw"></a>
-An FTC command (default description)  
-  
-Permission: `ftc.commands.BoundsDraw`  
-# Click <a name="net_forthecrown_commands_click"></a>
-# /clickable_text <a name="net_forthecrown_commands_click_CommandClickableText"></a>
-An FTC command (default description)  
-  
-Permission: `ftc.default`  
 # Emotes <a name="net_forthecrown_commands_emotes"></a>
 # /pog <a name="net_forthecrown_commands_emotes_EmotePog"></a>
 An FTC command (default description)  
@@ -3270,7 +3460,7 @@ Aliases: `?`
 # Queries information for a specific topic.
 # [page] optionally displays the specific page of information
 
-/help '' [<page: number(1..)>] [<page size: number(5..20)>]
+/help all [<page: number(1..)>] [<page size: number(5..20)>]
 # Displays a specific page of all help info.
 ```
 
@@ -3281,6 +3471,6 @@ Permission: `ftc.commands.help`
 
 # Metadata
 This is an auto-generated command documentation file generated by the FTC plugin.  
-Date: `Thu Jan 05 03:03:18 EET 2023`  
-Plugin version: `1.19.3-1634`  
-Total commands: 220
+Date: `Fri Jan 13 19:30:28 EET 2023`  
+Plugin version: `1.19.3-1637`  
+Total commands: 215
