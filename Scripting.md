@@ -1,78 +1,106 @@
-## Running Scripts
-### By Command
+# Running Scripts
+## By Command
 ```
-/scripts run <script name> [function name]
+/scripts run <script name> [<function name>]
 ```
-- `<script name>` - The script's file path within the `scripts` directory, you can use tab completions to find the one you're looking for.  
+- `<script name>` - The script's file path within the `scripts` directory, you can use tab completions to find the one you're lookingfor.  
 - `[function name]` - An optional argument for the name of the function within the script to call.  
     
-You can also execute raw JavaScript code by using the `eval` command like so:
+You can also execute raw JavaScript code by using the `eval` command 
+like so:
 ```
 /scripts eval <java script code>
 ```
 
-#### Examples:
+### Examples:
 `/scripts run path/to/script.js`  
 Simply runs the script file, not calling any methods
 
 `/scripts run path/to/script.js methodName`  
-Evaluates the script file like above, and after executes The method named 'methodName'
+Evaluates the script file like above, and after executes The method 
+named 'methodName'
 
 `/scripts eval let x = 0; let y = 1; print(x + y);`  
 Executes the raw JavaScript code that's passed to it
 
-### From Java code
+## From Java code
+First, we'll need to create an instance of the `Script` class, we can do
+so using one of the following methods:  
+  
+Via a file path:
 ```java
-// Import script package
-import net.forthecrown.core.script2.*;
+import net.fothecrown.core.script2.*;
 
-// This name is the script's relative path within the scripts directory
-// and it should end in '.js'
-String scriptName = /* Acquire it somehow */
+Path path = /* Acquire it somehow */
+Script script = Script.of(path);
 
-// Create an unloaded script
-Script script = Script.of(scriptName);
-
-// This reads the script file and then evaluates it
-script.load();
-
-// Invokes a method with the given parameters,
-// If the function has no parameters, don't give this function any either
-// The returned result may or may not be a failed result, you can check 
-// with result.error().isPresent();
-ScriptResult result = script.invoke("aMethodName", param1, param2);
-
-// The result of the function invocation. If it's empty it means the function
-// either returned null or returned nothing
-Optional<Object> resultOptional = result.result();
+// This string path is relative to the `plugins/ForTheCrown/scripts`
+// directory
+String stringPath = /* Create a path */
+Script anotherScript = Script.of(stringPath);
 ```
-## Loader
-`scripts/loader.json` is a JSON file that is used to load scripts automatically. Using the loader a script can be either kept constantly loaded or only loaded during a specific period.  
-Example of the JSON:
-```json
-{
-  "script_key": "path/to/script.js",
-  "other_script": {
-    // DD.MM Format of the period range where 
-    // this script is loaded
-    "period": [ "01.12", "31.12" ],
-    "script": "path/to/script.js"
-  },
-  "third_script": {
-    // This script will only be loaded for the 1 day
-    "period": [ "01.07" ],
-    "script": "path/to/script.js"
-  }
+Or via raw JavaScript:
+```java
+String jsCode = "print('Hello, world!')";
+Script script = Script.ofCode(jsCode);
+```
+Next, we'll need to compile and then evaluate the script
+```java
+Script script = // ...;
+
+// This will load and compile the script
+script.compile();
+
+// After compilation, you can place any optional binding
+// values into the script, these will be accesible from
+// inside the script
+script.put("a_binding_value", "Foor");
+
+// Evaluate the script's main function, aka run it
+// Returns a result detailing how the execution went.
+ScriptResult result = script.eval();
+
+// Test if the execution failed due to an error
+// Note: If any error was thrown, it will be logged automatically
+if (result.error().isPresent()) {
+  return;
 }
+
+// result() returns an Optional<Object>, empty if there was an
+// error, or if the function returned nothing
+Object resultingObject = result.result().orElse(null);
+
+// This will return the resultingObject, shown above, as an
+// Optional<Boolean>. If the resultingObject doesn't exist, or
+// can't be converted to a boolean, this method returns empty
+result.asBoolean();
 ```
-If a script is not intended to be automatically loaded, do not add it to the `loader.json`
-## Inbuilt Objects
-FTC's scripts come with 2 inbuilt objects, these are the `scheduler` and `events` objects, 
-read more about them here:
-- [Event Listeners](https://github.com/ForTheCrown/FTC/wiki/Listening-to-Events)
-- [Scheduler](https://github.com/ForTheCrown/FTC/wiki/Task-Scheduling)
-## Inbuilt types
-All scripts created by using FTC's scripting abstractions will have the following types built into them.
+# Loader
+[`scripts/loader.toml`](https://github.com/ForTheCrown/FTC/blob/main/src/main/resources/scripts/loader.toml) is used by FTC's script loader to 
+load scripts on plugin startup. See the file itself for it's format.  
+  
+# Java Interopability
+The JavaScript engine used by FTC (Nashorn) is completely compatible 
+with Java.
+  
+To this end, you can import java classes like almost just like you would
+in regular Java, for example, to import the [Time utility class](https://github.com/ForTheCrown/FTC/blob/main/src/main/java/net/forthecrown/utils/Time.java), you can use the following:
+```js
+import "@ftc.utils.Time";
+```
+The `@ftc` is an 'import placeholder', basically used to make import 
+statements shorter and less of a hassel to write. All import 
+placeholders are defined in [`import_placeholders.toml`](https://github.com/ForTheCrown/FTC/blob/main/src/main/resources/scripts/import_placeholders.toml)  
+  
+If you're encountering issues with the above shown method, you can 
+fallback to Nashorn's actual method of importing classes:
+```js
+const Time = Java.type("net.forthecrown.utils.Time");
+```
+# Built in
+The script engine comes with several custom built in parts, the 
+first of these are the classes that are automatically imported in to every script.  
+Be aware, this list may not be complete, see the [BuiltIn class](https://github.com/ForTheCrown/FTC/blob/main/src/main/java/net/forthecrown/core/script2/ScriptsBuiltIn.java) for the definitive list of all imported classes.  
 - `org.bukkit.Bukkit`
 - `org.bukkit.Location`
 - `org.bukkit.enity.EntityType`
@@ -93,19 +121,26 @@ All scripts created by using FTC's scripting abstractions will have the followin
 - `net.forthecrown.utils.math.Vectors`
 - `net.forthecrown.user.Users`
 
-Any other classes must be imported using the `Java.type()`, as an example, We can import the `List<E>` class:
+Ontop of these imports, you are given a `Log4J` logger to use for 
+logging, accessible like so:
 ```js
-var List = Java.type("java.util.List");
-var createdList = new List(12);
+logger.info("I am logged message! :)");
 ```
-If you attempt to access a class without first importing it using the above-shown method, it will cause errors as the script engine will not be able to find the class.  
-  
-On top of this, the script engine also comes with a built-in `Log4J` logger which you can call like so:
+And a function to compile other scripts:
 ```js
-logger.info("Logger message, argument: {}", argument);
+// This will only perform the Script#compile() call
+const otherScript = compile("path/to/script.js");
+
+// Here, just like above, you can place objects into the script's
+// bindings, but in a simpler way, like so:
+otherScript.foo = "bar";
+
+// calls Script#eval()
+// Will throw an exception if the script's evaluation fails and
+// returns the result of the script's evaluation
+let result = otherScript();
 ```
-## Extra
-- [ScriptManager](../tree/main/src/main/java/net/forthecrown/core/script2/ScriptManager.java)
-- [Script class](../tree/main/src/main/java/net/forthecrown/core/script2/Script.java)
-- [Nashorn GitHub](https://github.com/openjdk/nashorn)
-- [Nashorn Javadoc](https://www.javadoc.io/doc/org.openjdk.nashorn/nashorn-core/latest/org.openjdk.nashorn/module-summary.html)
+# Extra
+Links for some extra reading:
+- [Nashorn JavaScript engine JavaDoc](https://www.javadoc.io/doc/org.openjdk.nashorn/nashorn-core/latest/org.openjdk.nashorn/module-summary.html)
+- [Nashorn Programmer's Guide](https://docs.oracle.com/en/java/javase/14/scripting/index.html)
