@@ -97,6 +97,9 @@ fallback to Nashorn's actual method of importing classes:
 ```js
 const Time = Java.type("net.forthecrown.utils.Time");
 ```
+FYI, the method of using the 'import' keyword, is just remapped to the second method
+by a preprocessor, thus, in effect, the 2 above methods are essentially the same
+
 # Built in
 The script engine comes with several custom built in parts, the 
 first of these are the classes that are automatically imported in to every script.  
