@@ -99,6 +99,10 @@ const Time = Java.type("net.forthecrown.utils.Time");
 ```
 FYI, the method of using the 'import' keyword, is just remapped to the second method
 by a preprocessor, thus, in effect, the 2 above methods are essentially the same
+  
+Please also be aware that the Nashorn engine, is not 100% up to ECMAscript 6 standards,
+there are many missing features. Be careful when using newer JavaScript features such as
+classes, as they do not exist within the engine.
 
 # Built in
 The script engine comes with several custom built in parts, the 
