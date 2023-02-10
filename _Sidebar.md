@@ -5,8 +5,8 @@
     - [Commands](Commands)
 
 # Dev Wiki
-- Challenges
-    - [Challenges](challenges)
+- [Challenges](challenges)
+- [Usables](usables)
 - Scripts
     - [Scripting](Scripting)  
     - [Task Scheduling](Task-Scheduling)
