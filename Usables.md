@@ -1,0 +1,127 @@
+# Table of Contents
+1. [Usables](#usables)
+    1. Commands
+    2. Triggers
+    3. Blocks
+    4. Entities
+2. [Scripts](#scripts)
+    1. Parsing
+    2. Action Scripts
+    3. Test Scripts
+   
+
+# Usables <a name="usables"></a>
+Usables or Interactables are blocks/entities/triggers that have special 
+conditions and actions attached to them.
+
+## Commands <a name="usables_commands"></a>
+All usables commands will be prefixed with some arguments, for example:
+```txt
+/usable entity @e[distance=..2,limit=1] tests remove 0
+|----------------- Prefix ------------------|
+```
+Usages:
+```yml
+${Prefix}
+# Lists all actions/checks
+
+${Prefix} add <type: usage_type> [<input>]
+# Adds a check/action of a <type> to the object <input> is optional, 
+# depending on the <type> used. For example, 'one_use' check takes no 
+# input,  while 'has_permission' check requires a permission name 
+# as input.
+
+${Prefix} clear
+# Clears all checks/actions on an object
+
+${Prefix} remove <index: number(1..)>
+# Removes a check/action at an <index>
+
+${Prefix} remove -between <first index> <last index>
+# Removes all actions/checks between the first and second index
+
+${Prefix} remove -with_type <type>
+# Removes all actions/checks with the matching <type>
+```
+
+
+## Triggers <a name="usables_triggers"></a>
+Triggers are areas that when entered/exited execute the use tests and actions
+they have been assigned.
+  
+To create area triggers, create an area selection with a WorldEdit wand and then
+use `/usable triggers -create <name>`.
+  
+Triggers have a set `type` which determines if actions are ran when a player 
+enters or exits or moves while inside the trigger. The type can be changed with
+`/usable triggers <trigger name> type <exit|enter|either|move>`.   
+  
+`exit` and `enter` types are self-explanatory, `either` is ran either when a 
+player enters or exits the trigger and `move` is ran anytime the player moves 
+while inside the trigger.
+
+## Blocks <a name="usables_blocks"></a>
+Simply a block with usable data attached to it. Note: Blocks must be Tile 
+Entities to be used as usables.
+  
+Usable blocks are accessed with `/usable block <pos: x,y,z>`
+
+## Entities <a name="usables_entities"></a>
+Simply an enity with usable data attached to it.
+  
+Usable entities are accessed with `/usable entity <selector>`
+
+# Scripts <a name="scripts"></a>
+There are differences in the functions that usables scripts should implement, 
+they operate with some commonalities.
+
+Usables scripts will have the following bindings:
+- `_holder`: The holder of the action/test, may be a `Kit`, `Warp`, `UsableBlock`, `UsableEntity` or `UsableTrigger`.
+- `_entity`: The entity this action/check belongs to, if the action/check is not held by an entity, this will be `undefined`.
+- `_block`: The block that this action/check belongs to, just like the before binding, if this doesn't belong to a block, this will be `undefined`.
+- `_location`: If either `_block` or `_entity` is defined, this will be set to their location.
+- `_bounds`: If this action/check belongs to a `UsableTrigger`, this will be set to the trigger's bounds, else, `undefined`
+
+The script systems provides 2 method to allow for persistent objects. 
+  
+Use `getDataObject()` to get a native JavaScript object/array/rpimitive, will 
+be null, if the script has no persistent data already saved.
+  
+Use `setDataObject(object)` to set the persistent data of the script, this must
+be a primitive or a native JavaScript object/array that will be saved to JSON.
+
+## Parsing <a name="scripts_parsing"></a>
+Script types accept the following input:
+`<script name> [<args: string[]>]`, with `<args>` being a comma separated list 
+of argument supplied to the script.
+
+## Action Scripts <a name="scripts_actions"></a>
+Actions script's only need to implement a single method: `onUse(user)`, where 
+the the `user` is a `net.forthecrown.user.User`;
+  
+Example of implementation:
+```js
+function onUse(user) {
+  user.sendMessage(Component.text("Hello :D")));
+}
+```
+## Test Scripts <a name="scripts_tests"></a>
+The main method a test script needs to implement is `test(user)`. This method 
+must return a `true` or `false` value.  
+Test script's can optionally implement 2 more functions, `onTestsPassed(user)` 
+and `getFailMessage(user)`;
+  
+Example of implementation: 
+```js
+function test(user) {
+  return user.getGuild() != null;
+}
+
+function onTestsPassed(user) {
+  logger.info("User {} passed all tests", user);
+}
+
+function getFailMessage(user) {
+  return Component.text("You must be in a guild to use this");
+}
+```
