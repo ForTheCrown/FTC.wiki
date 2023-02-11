@@ -90,7 +90,7 @@ they operate with some commonalities.
 Usables scripts will have the following bindings:
 - `_holder`: The holder of the action/test, may be a `Kit`, `Warp`, `UsableBlock`, `UsableEntity` or `UsableTrigger`.
 - `_entity`: The entity this action/check belongs to, if the action/check is not held by an entity, this will be `undefined`.
-- `_block`: The block that this action/check belongs to, just like the before binding, if this doesn't belong to a block, this will be `undefined`.
+- `_block`: The block that this action/check belongs to, if this doesn't belong to a block, this will be `undefined`.
 - `_location`: If either `_block` or `_entity` is defined, this will be set to their location.
 - `_bounds`: If this action/check belongs to a `UsableTrigger`, this will be set to the trigger's bounds, else, `undefined`
 
