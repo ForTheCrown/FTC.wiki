@@ -94,7 +94,7 @@ Upgrades:
 - +Attack damage
 - +Attack speed
 
-# Rank 12
+## Rank 12
 Goals:
 - Kill 20 Wandering Traders
 
@@ -102,7 +102,7 @@ Upgrades:
 - +Attack damage
 - +Attack speed
 
-# Rank 13
+## Rank 13
 Goals:
 - Kill 50 Ravegers
 - Kill 50 Evokers
@@ -110,7 +110,7 @@ Goals:
 - Kill 250 Pillagers
 - Kill 250 Vindicators
 
-# Ranks 14 - 30
+## Ranks 14 - 30
 Ranks 14 until 30 follow the same predictable formula, as such, I won't describe
 each rank separately.  
   
