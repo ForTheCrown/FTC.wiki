@@ -133,8 +133,7 @@ logging, accessible like so:
 ```js
 logger.info("I am logged message! :)");
 ```
-##### Note: Any logger calls on level `ERROR` will be automatically forwarded
-##### to the `error-log` channel in Discord.
+###### Note: Any logger calls on level `ERROR` will be automatically forwarded to the `error-log` channel in Discord.
   
 And a function to compile other scripts:
 ```js
