@@ -72,6 +72,11 @@ Simply a block with usable data attached to it. Note: Blocks must be Tile
 Entities to be used as usables.
   
 Usable blocks are accessed with `/usable block <pos: x,y,z>`
+  
+Blocks share a value with Usable Entities, that is the `cancelVanilla` value,
+this determines if vanilla interaction is canceled when using a usable entity,
+for example, if a usable chest block is interacted with, then if `cancelVanilla = true`,
+the player won't open the chest after the checks and actions have been ran
 
 ## Entities <a name="usables_entities"></a>
 Simply an entity with usable data attached to it.
