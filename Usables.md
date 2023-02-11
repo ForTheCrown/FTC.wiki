@@ -13,6 +13,13 @@
 # Usables <a name="usables"></a>
 Usables or Interactables are blocks/entities/triggers that have special 
 conditions and actions attached to them.
+  
+Usables are made of 2 parts, checks and actions. Checks are run to test if
+a player is able to use the object, if all tests are passed, then the actions
+will be run.
+  
+Usable objects also have a `silent` value, this determines if usable objects show
+failure messages when a player fails a check.
 
 ## Commands <a name="usables_commands"></a>
 All usables commands will be prefixed with some arguments, for example:
@@ -56,8 +63,8 @@ Triggers have a set `type` which determines if actions are ran when a player
 enters or exits or moves while inside the trigger. The type can be changed with
 `/usable triggers <trigger name> type <exit|enter|either|move>`.   
   
-`exit` and `enter` types are self-explanatory, `either` is ran either when a 
-player enters or exits the trigger and `move` is ran anytime the player moves 
+`exit` and `enter` types are self-explanatory, `either` is run either when a 
+player enters or exits the trigger and `move` is run anytime the player moves 
 while inside the trigger.
 
 ## Blocks <a name="usables_blocks"></a>
@@ -67,7 +74,7 @@ Entities to be used as usables.
 Usable blocks are accessed with `/usable block <pos: x,y,z>`
 
 ## Entities <a name="usables_entities"></a>
-Simply an enity with usable data attached to it.
+Simply an entity with usable data attached to it.
   
 Usable entities are accessed with `/usable entity <selector>`
 
@@ -82,9 +89,9 @@ Usables scripts will have the following bindings:
 - `_location`: If either `_block` or `_entity` is defined, this will be set to their location.
 - `_bounds`: If this action/check belongs to a `UsableTrigger`, this will be set to the trigger's bounds, else, `undefined`
 
-The script systems provides 2 method to allow for persistent objects. 
+The script systems provides 2 methods to allow for persistent objects. 
   
-Use `getDataObject()` to get a native JavaScript object/array/rpimitive, will 
+Use `getDataObject()` to get a native JavaScript object/array/primitive, will 
 be null, if the script has no persistent data already saved.
   
 Use `setDataObject(object)` to set the persistent data of the script, this must
@@ -92,12 +99,12 @@ be a primitive or a native JavaScript object/array that will be saved to JSON.
 
 ## Parsing <a name="scripts_parsing"></a>
 Script types accept the following input:
-`<script name> [<args: string[]>]`, with `<args>` being a comma separated list 
+`<script name> [<args: string[]>]`, with `<args>` being a comma-separated list 
 of argument supplied to the script.
 
 ## Action Scripts <a name="scripts_actions"></a>
-Actions script's only need to implement a single method: `onUse(user)`, where 
-the the `user` is a `net.forthecrown.user.User`;
+Action scripts only need to implement a single method: `onUse(user)`, where 
+the `user` is a `net.forthecrown.user.User`;
   
 Example of implementation:
 ```js
@@ -108,7 +115,7 @@ function onUse(user) {
 ## Test Scripts <a name="scripts_tests"></a>
 The main method a test script needs to implement is `test(user)`. This method 
 must return a `true` or `false` value.  
-Test script's can optionally implement 2 more functions, `onTestsPassed(user)` 
+Test scripts can optionally implement 2 more functions, `onTestsPassed(user)` 
 and `getFailMessage(user)`;
   
 Example of implementation: 
