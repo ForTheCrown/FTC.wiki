@@ -106,6 +106,11 @@ be a primitive or a native JavaScript object/array that will be saved to JSON.
 Script types accept the following input:
 `<script name> [<args: string[]>]`, with `<args>` being a comma-separated list 
 of argument supplied to the script.
+  
+For example, a command to add a `run_script` action a script would look like so:
+```txt
+/usable triggers <name> actions add run_script <script name> [<args>]
+```
 
 ## Action Scripts <a name="scripts_actions"></a>
 Action scripts only need to implement a single method: `onUse(user)`, where 
