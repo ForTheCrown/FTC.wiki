@@ -43,7 +43,7 @@ ${Prefix} remove -between <first index> <last index>
 ${Prefix} remove -with_type <type>
 # Removes all actions/checks with the matching <type>
 ```
-
+See [`/usable` usages](https://github.com/ForTheCrown/FTC/wiki/Commands#interactable-) for more info
 
 ## Triggers <a name="usables_triggers"></a>
 Triggers are areas that when entered/exited execute the use tests and actions
