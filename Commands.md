@@ -3341,34 +3341,34 @@ Permission: `ftc.commands.warp`
 /warp <warp> edit destination [world=<world>] [pos=<x,y,z>] [yaw=<number>] [pitch=<pitch>]
 # Sets the destination to the given options
 
-/warp <warp> edit test silent
+/warp <warp> edit tests silent
 # Shows if the Usage checks of warp will show fail messages
 
-/warp <warp> edit test silent <true | false>
+/warp <warp> edit tests silent <true | false>
 # Sets if warp will show fail messages or not
 
-/warp <warp> edit test
+/warp <warp> edit tests
 # Lists all tests a warp has
 
-/warp <warp> edit test clear
+/warp <warp> edit tests clear
 # Clears all tests in a warp
 
-/warp <warp> edit test add <test type> [<test value>]
+/warp <warp> edit tests add <test type> [<test value>]
 # Adds a <test type> to a warp
 # <test value> allows you to specify data for the <test type>
 # to use. The format of data required here, is determined
 # by the <test type>
 
-/warp <warp> edit test add -first <test type> [<test value>]
+/warp <warp> edit tests add -first <test type> [<test value>]
 # Inserts a <test type> to a warp's test list's first place
 # [<test value>] allows you to specify data for the <test type>
 # to use. The format of data required here, is determined
 # by the <test type>
 
-/warp <warp> edit test remove <index: number(1..)> [-at <index: number(1..)>]
+/warp <warp> edit tests remove <index: number(1..)> [-at <index: number(1..)>]
 # Removes a test value from a warp at an <index>
 
-/warp <warp> edit test remove -between <start index> <end index>
+/warp <warp> edit tests remove -between <start index> <end index>
 # Removes all test values between the <start index>
 # and <end index>
 ```
@@ -3409,34 +3409,34 @@ Permission: `ftc.commands.kit`
 /kit <kit> edit items remove <index: number(1..)>
 # Removes an item at <index> from a <kit>
 
-/kit <kit> edit test silent
+/kit <kit> edit tests silent
 # Shows if the Usage checks of kit will show fail messages
 
-/kit <kit> edit test silent <true | false>
+/kit <kit> edit tests silent <true | false>
 # Sets if kit will show fail messages or not
 
-/kit <kit> edit test
+/kit <kit> edit tests
 # Lists all tests a kit has
 
-/kit <kit> edit test clear
+/kit <kit> edit tests clear
 # Clears all tests in a kit
 
-/kit <kit> edit test add <test type> [<test value>]
+/kit <kit> edit tests add <test type> [<test value>]
 # Adds a <test type> to a kit
 # <test value> allows you to specify data for the <test type>
 # to use. The format of data required here, is determined
 # by the <test type>
 
-/kit <kit> edit test add -first <test type> [<test value>]
+/kit <kit> edit tests add -first <test type> [<test value>]
 # Inserts a <test type> to a kit's test list's first place
 # [<test value>] allows you to specify data for the <test type>
 # to use. The format of data required here, is determined
 # by the <test type>
 
-/kit <kit> edit test remove <index: number(1..)> [-at <index: number(1..)>]
+/kit <kit> edit tests remove <index: number(1..)> [-at <index: number(1..)>]
 # Removes a test value from a kit at an <index>
 
-/kit <kit> edit test remove -between <start index> <end index>
+/kit <kit> edit tests remove -between <start index> <end index>
 # Removes all test values between the <start index>
 # and <end index>
 ```
@@ -3464,59 +3464,59 @@ Aliases: `usable_triggers`, `triggers`
 /area_triggers <trigger name> remove
 # Removes the triggers
 
-/area_triggers <trigger name> action
+/area_triggers <trigger name> actions
 # Lists all actions a triggers has
 
-/area_triggers <trigger name> action clear
+/area_triggers <trigger name> actions clear
 # Clears all actions in a triggers
 
-/area_triggers <trigger name> action add <action type> [<action value>]
+/area_triggers <trigger name> actions add <action type> [<action value>]
 # Adds a <action type> to a triggers
 # <action value> allows you to specify data for the <action type>
 # to use. The format of data required here, is determined
 # by the <action type>
 
-/area_triggers <trigger name> action add -first <action type> [<action value>]
+/area_triggers <trigger name> actions add -first <action type> [<action value>]
 # Inserts a <action type> to a triggers's action list's first place
 # [<action value>] allows you to specify data for the <action type>
 # to use. The format of data required here, is determined
 # by the <action type>
 
-/area_triggers <trigger name> action remove <index: number(1..)> [-at <index: number(1..)>]
+/area_triggers <trigger name> actions remove <index: number(1..)> [-at <index: number(1..)>]
 # Removes a action value from a triggers at an <index>
 
-/area_triggers <trigger name> action remove -between <start index> <end index>
+/area_triggers <trigger name> actions remove -between <start index> <end index>
 # Removes all action values between the <start index>
 # and <end index>
 
-/area_triggers <trigger name> test silent
+/area_triggers <trigger name> tests silent
 # Shows if the Usage checks of triggers will show fail messages
 
-/area_triggers <trigger name> test silent <true | false>
+/area_triggers <trigger name> tests silent <true | false>
 # Sets if triggers will show fail messages or not
 
-/area_triggers <trigger name> test
+/area_triggers <trigger name> tests
 # Lists all tests a triggers has
 
-/area_triggers <trigger name> test clear
+/area_triggers <trigger name> tests clear
 # Clears all tests in a triggers
 
-/area_triggers <trigger name> test add <test type> [<test value>]
+/area_triggers <trigger name> tests add <test type> [<test value>]
 # Adds a <test type> to a triggers
 # <test value> allows you to specify data for the <test type>
 # to use. The format of data required here, is determined
 # by the <test type>
 
-/area_triggers <trigger name> test add -first <test type> [<test value>]
+/area_triggers <trigger name> tests add -first <test type> [<test value>]
 # Inserts a <test type> to a triggers's test list's first place
 # [<test value>] allows you to specify data for the <test type>
 # to use. The format of data required here, is determined
 # by the <test type>
 
-/area_triggers <trigger name> test remove <index: number(1..)> [-at <index: number(1..)>]
+/area_triggers <trigger name> tests remove <index: number(1..)> [-at <index: number(1..)>]
 # Removes a test value from a triggers at an <index>
 
-/area_triggers <trigger name> test remove -between <start index> <end index>
+/area_triggers <trigger name> tests remove -between <start index> <end index>
 # Removes all test values between the <start index>
 # and <end index>
 ```
@@ -3533,59 +3533,59 @@ Permission: `ftc.usables`
 /usable_block <position: x,y,z> remove
 # Removes the block
 
-/usable_block <position: x,y,z> action
+/usable_block <position: x,y,z> actions
 # Lists all actions a block has
 
-/usable_block <position: x,y,z> action clear
+/usable_block <position: x,y,z> actions clear
 # Clears all actions in a block
 
-/usable_block <position: x,y,z> action add <action type> [<action value>]
+/usable_block <position: x,y,z> actions add <action type> [<action value>]
 # Adds a <action type> to a block
 # <action value> allows you to specify data for the <action type>
 # to use. The format of data required here, is determined
 # by the <action type>
 
-/usable_block <position: x,y,z> action add -first <action type> [<action value>]
+/usable_block <position: x,y,z> actions add -first <action type> [<action value>]
 # Inserts a <action type> to a block's action list's first place
 # [<action value>] allows you to specify data for the <action type>
 # to use. The format of data required here, is determined
 # by the <action type>
 
-/usable_block <position: x,y,z> action remove <index: number(1..)> [-at <index: number(1..)>]
+/usable_block <position: x,y,z> actions remove <index: number(1..)> [-at <index: number(1..)>]
 # Removes a action value from a block at an <index>
 
-/usable_block <position: x,y,z> action remove -between <start index> <end index>
+/usable_block <position: x,y,z> actions remove -between <start index> <end index>
 # Removes all action values between the <start index>
 # and <end index>
 
-/usable_block <position: x,y,z> test silent
+/usable_block <position: x,y,z> tests silent
 # Shows if the Usage checks of block will show fail messages
 
-/usable_block <position: x,y,z> test silent <true | false>
+/usable_block <position: x,y,z> tests silent <true | false>
 # Sets if block will show fail messages or not
 
-/usable_block <position: x,y,z> test
+/usable_block <position: x,y,z> tests
 # Lists all tests a block has
 
-/usable_block <position: x,y,z> test clear
+/usable_block <position: x,y,z> tests clear
 # Clears all tests in a block
 
-/usable_block <position: x,y,z> test add <test type> [<test value>]
+/usable_block <position: x,y,z> tests add <test type> [<test value>]
 # Adds a <test type> to a block
 # <test value> allows you to specify data for the <test type>
 # to use. The format of data required here, is determined
 # by the <test type>
 
-/usable_block <position: x,y,z> test add -first <test type> [<test value>]
+/usable_block <position: x,y,z> tests add -first <test type> [<test value>]
 # Inserts a <test type> to a block's test list's first place
 # [<test value>] allows you to specify data for the <test type>
 # to use. The format of data required here, is determined
 # by the <test type>
 
-/usable_block <position: x,y,z> test remove <index: number(1..)> [-at <index: number(1..)>]
+/usable_block <position: x,y,z> tests remove <index: number(1..)> [-at <index: number(1..)>]
 # Removes a test value from a block at an <index>
 
-/usable_block <position: x,y,z> test remove -between <start index> <end index>
+/usable_block <position: x,y,z> tests remove -between <start index> <end index>
 # Removes all test values between the <start index>
 # and <end index>
 ```
@@ -3602,59 +3602,59 @@ Permission: `ftc.usables`
 /usable_entity <entity: selector> remove
 # Removes the entity
 
-/usable_entity <entity: selector> action
+/usable_entity <entity: selector> actions
 # Lists all actions a entity has
 
-/usable_entity <entity: selector> action clear
+/usable_entity <entity: selector> actions clear
 # Clears all actions in a entity
 
-/usable_entity <entity: selector> action add <action type> [<action value>]
+/usable_entity <entity: selector> actions add <action type> [<action value>]
 # Adds a <action type> to a entity
 # <action value> allows you to specify data for the <action type>
 # to use. The format of data required here, is determined
 # by the <action type>
 
-/usable_entity <entity: selector> action add -first <action type> [<action value>]
+/usable_entity <entity: selector> actions add -first <action type> [<action value>]
 # Inserts a <action type> to a entity's action list's first place
 # [<action value>] allows you to specify data for the <action type>
 # to use. The format of data required here, is determined
 # by the <action type>
 
-/usable_entity <entity: selector> action remove <index: number(1..)> [-at <index: number(1..)>]
+/usable_entity <entity: selector> actions remove <index: number(1..)> [-at <index: number(1..)>]
 # Removes a action value from a entity at an <index>
 
-/usable_entity <entity: selector> action remove -between <start index> <end index>
+/usable_entity <entity: selector> actions remove -between <start index> <end index>
 # Removes all action values between the <start index>
 # and <end index>
 
-/usable_entity <entity: selector> test silent
+/usable_entity <entity: selector> tests silent
 # Shows if the Usage checks of entity will show fail messages
 
-/usable_entity <entity: selector> test silent <true | false>
+/usable_entity <entity: selector> tests silent <true | false>
 # Sets if entity will show fail messages or not
 
-/usable_entity <entity: selector> test
+/usable_entity <entity: selector> tests
 # Lists all tests a entity has
 
-/usable_entity <entity: selector> test clear
+/usable_entity <entity: selector> tests clear
 # Clears all tests in a entity
 
-/usable_entity <entity: selector> test add <test type> [<test value>]
+/usable_entity <entity: selector> tests add <test type> [<test value>]
 # Adds a <test type> to a entity
 # <test value> allows you to specify data for the <test type>
 # to use. The format of data required here, is determined
 # by the <test type>
 
-/usable_entity <entity: selector> test add -first <test type> [<test value>]
+/usable_entity <entity: selector> tests add -first <test type> [<test value>]
 # Inserts a <test type> to a entity's test list's first place
 # [<test value>] allows you to specify data for the <test type>
 # to use. The format of data required here, is determined
 # by the <test type>
 
-/usable_entity <entity: selector> test remove <index: number(1..)> [-at <index: number(1..)>]
+/usable_entity <entity: selector> tests remove <index: number(1..)> [-at <index: number(1..)>]
 # Removes a test value from a entity at an <index>
 
-/usable_entity <entity: selector> test remove -between <start index> <end index>
+/usable_entity <entity: selector> tests remove -between <start index> <end index>
 # Removes all test values between the <start index>
 # and <end index>
 ```
@@ -3682,59 +3682,59 @@ Aliases: `usable`
 /interactable triggers <trigger name> remove
 # Removes the triggers
 
-/interactable triggers <trigger name> action
+/interactable triggers <trigger name> actions
 # Lists all actions a triggers has
 
-/interactable triggers <trigger name> action clear
+/interactable triggers <trigger name> actions clear
 # Clears all actions in a triggers
 
-/interactable triggers <trigger name> action add <action type> [<action value>]
+/interactable triggers <trigger name> actions add <action type> [<action value>]
 # Adds a <action type> to a triggers
 # <action value> allows you to specify data for the <action type>
 # to use. The format of data required here, is determined
 # by the <action type>
 
-/interactable triggers <trigger name> action add -first <action type> [<action value>]
+/interactable triggers <trigger name> actions add -first <action type> [<action value>]
 # Inserts a <action type> to a triggers's action list's first place
 # [<action value>] allows you to specify data for the <action type>
 # to use. The format of data required here, is determined
 # by the <action type>
 
-/interactable triggers <trigger name> action remove <index: number(1..)> [-at <index: number(1..)>]
+/interactable triggers <trigger name> actions remove <index: number(1..)> [-at <index: number(1..)>]
 # Removes a action value from a triggers at an <index>
 
-/interactable triggers <trigger name> action remove -between <start index> <end index>
+/interactable triggers <trigger name> actions remove -between <start index> <end index>
 # Removes all action values between the <start index>
 # and <end index>
 
-/interactable triggers <trigger name> test silent
+/interactable triggers <trigger name> tests silent
 # Shows if the Usage checks of triggers will show fail messages
 
-/interactable triggers <trigger name> test silent <true | false>
+/interactable triggers <trigger name> tests silent <true | false>
 # Sets if triggers will show fail messages or not
 
-/interactable triggers <trigger name> test
+/interactable triggers <trigger name> tests
 # Lists all tests a triggers has
 
-/interactable triggers <trigger name> test clear
+/interactable triggers <trigger name> tests clear
 # Clears all tests in a triggers
 
-/interactable triggers <trigger name> test add <test type> [<test value>]
+/interactable triggers <trigger name> tests add <test type> [<test value>]
 # Adds a <test type> to a triggers
 # <test value> allows you to specify data for the <test type>
 # to use. The format of data required here, is determined
 # by the <test type>
 
-/interactable triggers <trigger name> test add -first <test type> [<test value>]
+/interactable triggers <trigger name> tests add -first <test type> [<test value>]
 # Inserts a <test type> to a triggers's test list's first place
 # [<test value>] allows you to specify data for the <test type>
 # to use. The format of data required here, is determined
 # by the <test type>
 
-/interactable triggers <trigger name> test remove <index: number(1..)> [-at <index: number(1..)>]
+/interactable triggers <trigger name> tests remove <index: number(1..)> [-at <index: number(1..)>]
 # Removes a test value from a triggers at an <index>
 
-/interactable triggers <trigger name> test remove -between <start index> <end index>
+/interactable triggers <trigger name> tests remove -between <start index> <end index>
 # Removes all test values between the <start index>
 # and <end index>
 
@@ -3744,59 +3744,59 @@ Aliases: `usable`
 /interactable block <position: x,y,z> remove
 # Removes the block
 
-/interactable block <position: x,y,z> action
+/interactable block <position: x,y,z> actions
 # Lists all actions a block has
 
-/interactable block <position: x,y,z> action clear
+/interactable block <position: x,y,z> actions clear
 # Clears all actions in a block
 
-/interactable block <position: x,y,z> action add <action type> [<action value>]
+/interactable block <position: x,y,z> actions add <action type> [<action value>]
 # Adds a <action type> to a block
 # <action value> allows you to specify data for the <action type>
 # to use. The format of data required here, is determined
 # by the <action type>
 
-/interactable block <position: x,y,z> action add -first <action type> [<action value>]
+/interactable block <position: x,y,z> actions add -first <action type> [<action value>]
 # Inserts a <action type> to a block's action list's first place
 # [<action value>] allows you to specify data for the <action type>
 # to use. The format of data required here, is determined
 # by the <action type>
 
-/interactable block <position: x,y,z> action remove <index: number(1..)> [-at <index: number(1..)>]
+/interactable block <position: x,y,z> actions remove <index: number(1..)> [-at <index: number(1..)>]
 # Removes a action value from a block at an <index>
 
-/interactable block <position: x,y,z> action remove -between <start index> <end index>
+/interactable block <position: x,y,z> actions remove -between <start index> <end index>
 # Removes all action values between the <start index>
 # and <end index>
 
-/interactable block <position: x,y,z> test silent
+/interactable block <position: x,y,z> tests silent
 # Shows if the Usage checks of block will show fail messages
 
-/interactable block <position: x,y,z> test silent <true | false>
+/interactable block <position: x,y,z> tests silent <true | false>
 # Sets if block will show fail messages or not
 
-/interactable block <position: x,y,z> test
+/interactable block <position: x,y,z> tests
 # Lists all tests a block has
 
-/interactable block <position: x,y,z> test clear
+/interactable block <position: x,y,z> tests clear
 # Clears all tests in a block
 
-/interactable block <position: x,y,z> test add <test type> [<test value>]
+/interactable block <position: x,y,z> tests add <test type> [<test value>]
 # Adds a <test type> to a block
 # <test value> allows you to specify data for the <test type>
 # to use. The format of data required here, is determined
 # by the <test type>
 
-/interactable block <position: x,y,z> test add -first <test type> [<test value>]
+/interactable block <position: x,y,z> tests add -first <test type> [<test value>]
 # Inserts a <test type> to a block's test list's first place
 # [<test value>] allows you to specify data for the <test type>
 # to use. The format of data required here, is determined
 # by the <test type>
 
-/interactable block <position: x,y,z> test remove <index: number(1..)> [-at <index: number(1..)>]
+/interactable block <position: x,y,z> tests remove <index: number(1..)> [-at <index: number(1..)>]
 # Removes a test value from a block at an <index>
 
-/interactable block <position: x,y,z> test remove -between <start index> <end index>
+/interactable block <position: x,y,z> tests remove -between <start index> <end index>
 # Removes all test values between the <start index>
 # and <end index>
 
@@ -3806,59 +3806,59 @@ Aliases: `usable`
 /interactable entity <entity: selector> remove
 # Removes the entity
 
-/interactable entity <entity: selector> action
+/interactable entity <entity: selector> actions
 # Lists all actions a entity has
 
-/interactable entity <entity: selector> action clear
+/interactable entity <entity: selector> actions clear
 # Clears all actions in a entity
 
-/interactable entity <entity: selector> action add <action type> [<action value>]
+/interactable entity <entity: selector> actions add <action type> [<action value>]
 # Adds a <action type> to a entity
 # <action value> allows you to specify data for the <action type>
 # to use. The format of data required here, is determined
 # by the <action type>
 
-/interactable entity <entity: selector> action add -first <action type> [<action value>]
+/interactable entity <entity: selector> actions add -first <action type> [<action value>]
 # Inserts a <action type> to a entity's action list's first place
 # [<action value>] allows you to specify data for the <action type>
 # to use. The format of data required here, is determined
 # by the <action type>
 
-/interactable entity <entity: selector> action remove <index: number(1..)> [-at <index: number(1..)>]
+/interactable entity <entity: selector> actions remove <index: number(1..)> [-at <index: number(1..)>]
 # Removes a action value from a entity at an <index>
 
-/interactable entity <entity: selector> action remove -between <start index> <end index>
+/interactable entity <entity: selector> actions remove -between <start index> <end index>
 # Removes all action values between the <start index>
 # and <end index>
 
-/interactable entity <entity: selector> test silent
+/interactable entity <entity: selector> tests silent
 # Shows if the Usage checks of entity will show fail messages
 
-/interactable entity <entity: selector> test silent <true | false>
+/interactable entity <entity: selector> tests silent <true | false>
 # Sets if entity will show fail messages or not
 
-/interactable entity <entity: selector> test
+/interactable entity <entity: selector> tests
 # Lists all tests a entity has
 
-/interactable entity <entity: selector> test clear
+/interactable entity <entity: selector> tests clear
 # Clears all tests in a entity
 
-/interactable entity <entity: selector> test add <test type> [<test value>]
+/interactable entity <entity: selector> tests add <test type> [<test value>]
 # Adds a <test type> to a entity
 # <test value> allows you to specify data for the <test type>
 # to use. The format of data required here, is determined
 # by the <test type>
 
-/interactable entity <entity: selector> test add -first <test type> [<test value>]
+/interactable entity <entity: selector> tests add -first <test type> [<test value>]
 # Inserts a <test type> to a entity's test list's first place
 # [<test value>] allows you to specify data for the <test type>
 # to use. The format of data required here, is determined
 # by the <test type>
 
-/interactable entity <entity: selector> test remove <index: number(1..)> [-at <index: number(1..)>]
+/interactable entity <entity: selector> tests remove <index: number(1..)> [-at <index: number(1..)>]
 # Removes a test value from a entity at an <index>
 
-/interactable entity <entity: selector> test remove -between <start index> <end index>
+/interactable entity <entity: selector> tests remove -between <start index> <end index>
 # Removes all test values between the <start index>
 # and <end index>
 ```
@@ -4167,6 +4167,6 @@ Permission: `ftc.commands.help`
 
 # Metadata
 This is an auto-generated command documentation file generated by the FTC plugin.  
-Date: `Sat Feb 11 02:32:40 EET 2023`  
+Date: `Sat Feb 11 02:42:56 EET 2023`  
 Plugin version: `1.19.3-1679`  
 Total commands: 219
