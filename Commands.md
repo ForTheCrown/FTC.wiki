@@ -3478,6 +3478,26 @@ Aliases: `usable_triggers`, `triggers`
 /area_triggers <trigger name> remove
 # Removes the triggers
 
+/area_triggers <trigger name> info
+# Displays admin information about the triggers
+
+/area_triggers <trigger name> data
+# Displays the triggers data
+
+/area_triggers <trigger name> data view [<path: nbt path>]
+# Displays triggers data, if [path] is set, shows only
+# data at that path
+
+/area_triggers <trigger name> data insert <path: nbt path> <tag>
+# Inserts a <tag> into triggers data at a <path>
+
+/area_triggers <trigger name> data merge <tag>
+# Merges a <tag> into triggers data
+
+/area_triggers <trigger name> data set <tag>
+# Completely overwrites the existing triggers data
+# and sets it to <tag>
+
 /area_triggers <trigger name> actions
 # Lists all actions a triggers has
 
@@ -3547,6 +3567,26 @@ Permission: `ftc.usables`
 /usable_block <position: x,y,z> remove
 # Removes the block
 
+/usable_block <position: x,y,z> info
+# Displays admin information about the block
+
+/usable_block <position: x,y,z> data
+# Displays the block data
+
+/usable_block <position: x,y,z> data view [<path: nbt path>]
+# Displays block data, if [path] is set, shows only
+# data at that path
+
+/usable_block <position: x,y,z> data insert <path: nbt path> <tag>
+# Inserts a <tag> into block data at a <path>
+
+/usable_block <position: x,y,z> data merge <tag>
+# Merges a <tag> into block data
+
+/usable_block <position: x,y,z> data set <tag>
+# Completely overwrites the existing block data
+# and sets it to <tag>
+
 /usable_block <position: x,y,z> actions
 # Lists all actions a block has
 
@@ -3615,6 +3655,26 @@ Permission: `ftc.usables`
 
 /usable_entity <entity: selector> remove
 # Removes the entity
+
+/usable_entity <entity: selector> info
+# Displays admin information about the entity
+
+/usable_entity <entity: selector> data
+# Displays the entity data
+
+/usable_entity <entity: selector> data view [<path: nbt path>]
+# Displays entity data, if [path] is set, shows only
+# data at that path
+
+/usable_entity <entity: selector> data insert <path: nbt path> <tag>
+# Inserts a <tag> into entity data at a <path>
+
+/usable_entity <entity: selector> data merge <tag>
+# Merges a <tag> into entity data
+
+/usable_entity <entity: selector> data set <tag>
+# Completely overwrites the existing entity data
+# and sets it to <tag>
 
 /usable_entity <entity: selector> actions
 # Lists all actions a entity has
@@ -3696,6 +3756,26 @@ Aliases: `usable`
 /interactable triggers <trigger name> remove
 # Removes the triggers
 
+/interactable triggers <trigger name> info
+# Displays admin information about the triggers
+
+/interactable triggers <trigger name> data
+# Displays the triggers data
+
+/interactable triggers <trigger name> data view [<path: nbt path>]
+# Displays triggers data, if [path] is set, shows only
+# data at that path
+
+/interactable triggers <trigger name> data insert <path: nbt path> <tag>
+# Inserts a <tag> into triggers data at a <path>
+
+/interactable triggers <trigger name> data merge <tag>
+# Merges a <tag> into triggers data
+
+/interactable triggers <trigger name> data set <tag>
+# Completely overwrites the existing triggers data
+# and sets it to <tag>
+
 /interactable triggers <trigger name> actions
 # Lists all actions a triggers has
 
@@ -3758,6 +3838,26 @@ Aliases: `usable`
 /interactable block <position: x,y,z> remove
 # Removes the block
 
+/interactable block <position: x,y,z> info
+# Displays admin information about the block
+
+/interactable block <position: x,y,z> data
+# Displays the block data
+
+/interactable block <position: x,y,z> data view [<path: nbt path>]
+# Displays block data, if [path] is set, shows only
+# data at that path
+
+/interactable block <position: x,y,z> data insert <path: nbt path> <tag>
+# Inserts a <tag> into block data at a <path>
+
+/interactable block <position: x,y,z> data merge <tag>
+# Merges a <tag> into block data
+
+/interactable block <position: x,y,z> data set <tag>
+# Completely overwrites the existing block data
+# and sets it to <tag>
+
 /interactable block <position: x,y,z> actions
 # Lists all actions a block has
 
@@ -3819,6 +3919,26 @@ Aliases: `usable`
 
 /interactable entity <entity: selector> remove
 # Removes the entity
+
+/interactable entity <entity: selector> info
+# Displays admin information about the entity
+
+/interactable entity <entity: selector> data
+# Displays the entity data
+
+/interactable entity <entity: selector> data view [<path: nbt path>]
+# Displays entity data, if [path] is set, shows only
+# data at that path
+
+/interactable entity <entity: selector> data insert <path: nbt path> <tag>
+# Inserts a <tag> into entity data at a <path>
+
+/interactable entity <entity: selector> data merge <tag>
+# Merges a <tag> into entity data
+
+/interactable entity <entity: selector> data set <tag>
+# Completely overwrites the existing entity data
+# and sets it to <tag>
 
 /interactable entity <entity: selector> actions
 # Lists all actions a entity has
@@ -4181,6 +4301,6 @@ Permission: `ftc.commands.help`
 
 # Metadata
 This is an auto-generated command documentation file generated by the FTC plugin.  
-Date: `Sat Feb 11 03:05:27 EET 2023`  
-Plugin version: `1.19.3-1679`  
+Date: `Sat Feb 11 03:19:54 EET 2023`  
+Plugin version: `1.19.3-1680`  
 Total commands: 219
