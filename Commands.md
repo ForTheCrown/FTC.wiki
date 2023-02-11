@@ -1,23 +1,23 @@
 # Table of contents
 1. [Guild](#net_forthecrown_commands_guild)
-    - /guildchat
+    - /g chat
     - /guild
-    - /guildchunks
-    - /guildjoin
-    - /guildhelp
-    - /guilddiscover
-    - /guildperm
-    - /guilds
-    - /guildleave
-    - /guildinvite
-    - /deleteguild
-    - /guildmultiplier
-    - /guildinfo
-    - /guildcreate
-    - /guildkick
-    - /guildset
-    - /guilddemote
-    - /guildpromote
+    - /g chunks
+    - /g join
+    - /g help
+    - /g discover
+    - /g toggleperm
+    - /g l
+    - /g leave
+    - /g invite
+    - /g delete
+    - /g multiplier
+    - /g info
+    - /g create
+    - /g kick
+    - /g set
+    - /g demote
+    - /g promote
 2. [Home](#net_forthecrown_commands_home)
     - /sethome
     - /deletehome
@@ -32,7 +32,16 @@
     - /withdraw
     - /sell
     - /editshop
-4. [Admin](#net_forthecrown_commands_admin)
+4. [User](#net_forthecrown_commands_user)
+    - /user_titles
+    - /user_earnings
+    - /user_timestamps
+    - /user_tab
+    - /user_cosmetics
+    - /user_alts
+    - /ftcuser
+5. [Admin](#net_forthecrown_commands_admin)
+    - /cooldown
     - /ftcstruct
     - /dungeons
     - /sc
@@ -63,6 +72,7 @@
     - /survival
     - /adventure
     - /ftcreload
+    - /invstore
     - /hologram
     - /playertime
     - /tp_exact
@@ -70,13 +80,6 @@
     - /scripts
     - /resourceworld
     - /structfunction
-5. [User](#net_forthecrown_commands_user)
-    - /user_titles
-    - /user_earnings
-    - /user_timestamps
-    - /user_tab
-    - /user_cosmetics
-    - /ftcuser
 6. [Tpa](#net_forthecrown_commands_tpa)
     - /tpdenyall
     - /tpdeny
@@ -204,6 +207,7 @@
     - /interactable
 13. [Waypoint](#net_forthecrown_commands_waypoint)
     - /createwaypoint
+    - /listwaypoints
     - /invite
     - /homewaypoint
     - /waypoints
@@ -230,17 +234,17 @@
     - /help
     - /spawn
 # Guild <a name="net_forthecrown_commands_guild"></a>
-# /guildchat <a name="net_forthecrown_commands_guild_GuildChatNode"></a>
+# /g chat <a name="net_forthecrown_commands_guild_GuildChatNode"></a>
 Guild command, see '/help guild' for more info  
   
 Permission: `ftc.guild`  
 Aliases: `gc`  
 ## Usages
 ```yaml
-/guildchat <message>
+/g chat <message>
 # Sends a message into the guild chat
 
-/guildchat <guild> <message>
+/g chat <guild> <message>
 # Sends a message into a guild's chat
 ```
 
@@ -355,17 +359,28 @@ Aliases: `g`
 /guild discover
 # Opens a menu to find guilds to join
 
-/guild multiplier list
-# Lists all active multipliers
+/guild multiplier
+# Opens the multiplier menu
 
-/guild multiplier clear
-# Clears all active multipliers
+/guild multiplier add player=<player> type=<guild | global> length=<time> value=<multiplier>
+# Adds a multiplier
 
-/guild multiplier add player=<player> value=<number> length=<time>
-# Adds an active multiplier with the given player as the source
+/guild multiplier manual
+# Shows the current manual modifier
 
-/guild multiplier remove <index: number>
-# Removes the multiplier at the given index
+/guild multiplier manual <value: number(0..)>
+# Sets the current manual modifier to a <value>
+
+/guild multiplier <player> <type: global | guild>
+# Lists all <type> multipliers a <player> has
+
+/guild multiplier <player> <type: global | guild> remove <index>
+# Removes a <type> multiplier from <player>.
+# Use /g multiplier <player> <type> to list a <player>'s
+# multipliers
+
+/guild multiplier <player> <type: global | guild> clear
+# Clears all <type> multipliers a <player> has
 
 /guild promote <user>
 # Promotes a user
@@ -380,241 +395,252 @@ Aliases: `g`
 # Demotes a user in a guild
 ```
 
-# /guildchunks <a name="net_forthecrown_commands_guild_GuildChunkNode"></a>
+# /g chunks <a name="net_forthecrown_commands_guild_GuildChunkNode"></a>
 Guild command, see '/help guild' for more info  
   
 Permission: `ftc.guild`  
 ## Usages
 ```yaml
-/guildchunks list
+/g chunks list
 # Displays thechunks your guild owns
 
-/guildchunks claim
+/g chunks claim
 # Claims the chunk you're in for your guild
 
-/guildchunks unclaim
+/g chunks unclaim
 # Unclaims the chunk you're in for your guild
 
-/guildchunks unclaimall
+/g chunks unclaimall
 # Unclaims ALL chunks owned by your guild
 
-/guildchunks list <guild>
+/g chunks list <guild>
 # List the chunks of a guild
 
-/guildchunks claim <guild
+/g chunks claim <guild
 # Claims the chunk you're in for a guild
 
-/guildchunks unclaim <guild>
+/g chunks unclaim <guild>
 # Unclaims the chunk you're in for a guild
 
-/guildchunks unclaimall <guild>
+/g chunks unclaimall <guild>
 # Unclaims all the chunks of a guild
 ```
 
-# /guildjoin <a name="net_forthecrown_commands_guild_GuildJoinNode"></a>
+# /g join <a name="net_forthecrown_commands_guild_GuildJoinNode"></a>
 Guild command, see '/help guild' for more info  
   
 Permission: `ftc.guild`  
 ## Usages
 ```yaml
-/guildjoin join <guild>
+/g join join <guild>
 # Joins a guild
 ```
 
-# /guildhelp <a name="net_forthecrown_commands_guild_GuildHelpNode"></a>
+# /g help <a name="net_forthecrown_commands_guild_GuildHelpNode"></a>
 Guild command, see '/help guild' for more info  
   
 Permission: `ftc.guild`  
 Aliases: `ghelp`  
 ## Usages
 ```yaml
-/guildhelp
+/g help
 # Shows help information
 ```
 
-# /guilddiscover <a name="net_forthecrown_commands_guild_GuildDiscoveryNode"></a>
+# /g discover <a name="net_forthecrown_commands_guild_GuildDiscoveryNode"></a>
 Guild command, see '/help guild' for more info  
   
 Permission: `ftc.guild`  
 Aliases: `discoverguilds`, `guilddiscovery`, `gdiscover`  
 ## Usages
 ```yaml
-/guilddiscover
+/g discover
 # Opens a menu to find guilds to join
 ```
 
-# /guildperm <a name="net_forthecrown_commands_guild_GuildPermNode"></a>
+# /g toggleperm <a name="net_forthecrown_commands_guild_GuildPermNode"></a>
 Guild command, see '/help guild' for more info  
   
 Permission: `ftc.guild`  
 
-# /guilds <a name="net_forthecrown_commands_guild_GuildListNode"></a>
+# /g l <a name="net_forthecrown_commands_guild_GuildListNode"></a>
 Guild command, see '/help guild' for more info  
   
 Permission: `ftc.guild`  
 Aliases: `guildlist`, `glist`  
 ## Usages
 ```yaml
-/guilds
+/g l
 # Lists all guilds
 ```
 
-# /guildleave <a name="net_forthecrown_commands_guild_GuildLeaveNode"></a>
+# /g leave <a name="net_forthecrown_commands_guild_GuildLeaveNode"></a>
 Guild command, see '/help guild' for more info  
   
 Permission: `ftc.guild`  
 ## Usages
 ```yaml
-/guildleave
+/g leave
 # Leaves the current guild you're in
 ```
 
-# /guildinvite <a name="net_forthecrown_commands_guild_GuildInviteNode"></a>
+# /g invite <a name="net_forthecrown_commands_guild_GuildInviteNode"></a>
 Guild command, see '/help guild' for more info  
   
 Permission: `ftc.guild`  
 ## Usages
 ```yaml
-/guildinvite <user>
+/g invite <user>
 # Invites a player to your guild
 
-/guildinvite <user> cancel
+/g invite <user> cancel
 # Cancels a sent invite
 
-/guildinvite accept <guild>
+/g invite accept <guild>
 # Accepts a guild join invite
 
-/guildinvite deny <guild>
+/g invite deny <guild>
 # Denies a guild join invite
 ```
 
-# /deleteguild <a name="net_forthecrown_commands_guild_GuildDeleteNode"></a>
+# /g delete <a name="net_forthecrown_commands_guild_GuildDeleteNode"></a>
 Guild command, see '/help guild' for more info  
   
 Permission: `ftc.guild`  
 Aliases: `guilddelete`, `gdelete`  
 ## Usages
 ```yaml
-/deleteguild
+/g delete
 # Deletes your guild
 
-/deleteguild <guild>
+/g delete <guild>
 # Deletes a guild
 ```
 
-# /guildmultiplier <a name="net_forthecrown_commands_guild_GuildMultiplierNode"></a>
-Guild command, see '/help guild' for more info  
-  
-Permission: `ftc.guild.admin`  
-## Usages
-```yaml
-/guildmultiplier list
-# Lists all active multipliers
-
-/guildmultiplier clear
-# Clears all active multipliers
-
-/guildmultiplier add player=<player> value=<number> length=<time>
-# Adds an active multiplier with the given player as the source
-
-/guildmultiplier remove <index: number>
-# Removes the multiplier at the given index
-```
-
-# /guildinfo <a name="net_forthecrown_commands_guild_GuildInfoNode"></a>
+# /g multiplier <a name="net_forthecrown_commands_guild_GuildMultiplierNode"></a>
 Guild command, see '/help guild' for more info  
   
 Permission: `ftc.guild`  
 ## Usages
 ```yaml
-/guildinfo
+/g multiplier
+# Opens the multiplier menu
+
+/g multiplier add player=<player> type=<guild | global> length=<time> value=<multiplier>
+# Adds a multiplier
+
+/g multiplier manual
+# Shows the current manual modifier
+
+/g multiplier manual <value: number(0..)>
+# Sets the current manual modifier to a <value>
+
+/g multiplier <player> <type: global | guild>
+# Lists all <type> multipliers a <player> has
+
+/g multiplier <player> <type: global | guild> remove <index>
+# Removes a <type> multiplier from <player>.
+# Use /g multiplier <player> <type> to list a <player>'s
+# multipliers
+
+/g multiplier <player> <type: global | guild> clear
+# Clears all <type> multipliers a <player> has
+```
+
+# /g info <a name="net_forthecrown_commands_guild_GuildInfoNode"></a>
+Guild command, see '/help guild' for more info  
+  
+Permission: `ftc.guild`  
+## Usages
+```yaml
+/g info
 # Displays info about your guild
 
-/guildinfo <guild>
+/g info <guild>
 # Displays info about a specific guild
 ```
 
-# /guildcreate <a name="net_forthecrown_commands_guild_GuildCreateNode"></a>
+# /g create <a name="net_forthecrown_commands_guild_GuildCreateNode"></a>
 Guild command, see '/help guild' for more info  
   
 Permission: `ftc.guild`  
 Aliases: `createguild`, `gcreate`  
 ## Usages
 ```yaml
-/guildcreate <name>
+/g create <name>
 # Creates a new guild with the name
 ```
 
-# /guildkick <a name="net_forthecrown_commands_guild_GuildKickNode"></a>
+# /g kick <a name="net_forthecrown_commands_guild_GuildKickNode"></a>
 Guild command, see '/help guild' for more info  
   
 Permission: `ftc.guild`  
 ## Usages
 ```yaml
-/guildkick <user>
+/g kick <user>
 # Kicks a user out of your guild
 
-/guildkick <user> <guild>
+/g kick <user> <guild>
 # Kicks a user out of a guild
 ```
 
-# /guildset <a name="net_forthecrown_commands_guild_GuildSetNode"></a>
+# /g set <a name="net_forthecrown_commands_guild_GuildSetNode"></a>
 Guild command, see '/help guild' for more info  
   
 Permission: `ftc.guild`  
 Aliases: `gset`  
 ## Usages
 ```yaml
-/guildset name <name>
+/g set name <name>
 # Sets your guild's name
 
-/guildset leader <player>
+/g set leader <player>
 # Sets your guild's leader
 
-/guildset waypoint
+/g set waypoint
 # Sets your guild's waypoint to the waypoint you're looking
 # at, or the closest one to you
 
-/guildset discordAnnouncements
+/g set discordAnnouncements
 # Sets whether guild announcements are
 # forwarded to the guild's discord channel
 
-/guildset unlimitedMembers <guild> <true | false>
+/g set unlimitedMembers <guild> <true | false>
 # Sets whether a guild can have unlimited members
 
-/guildset unlimitedMembers <guild>
+/g set unlimitedMembers <guild>
 # Checks whether a guild has unlimited members.
 
-/guildset unlimitedChunks <guild> <true | false>
+/g set unlimitedChunks <guild> <true | false>
 # Sets whether a guild can have unlimited chunks
 
-/guildset unlimitedChunks <guild>
+/g set unlimitedChunks <guild>
 # Checks whether a guild has unlimited chunks.
 ```
 
-# /guilddemote <a name="net_forthecrown_commands_guild_GuildChangeRankNode"></a>
+# /g demote <a name="net_forthecrown_commands_guild_GuildChangeRankNode"></a>
 Guild command, see '/help guild' for more info  
   
 Permission: `ftc.guild`  
 ## Usages
 ```yaml
-/guilddemote <user>
+/g demote <user>
 # Demotes a user
 
-/guilddemote <user> <guild>
+/g demote <user> <guild>
 # Demotes a user in a guild
 ```
 
-# /guildpromote <a name="net_forthecrown_commands_guild_GuildChangeRankNode"></a>
+# /g promote <a name="net_forthecrown_commands_guild_GuildChangeRankNode"></a>
 Guild command, see '/help guild' for more info  
   
 Permission: `ftc.guild`  
 ## Usages
 ```yaml
-/guildpromote <user>
+/g promote <user>
 # Promotes a user
 
-/guildpromote <user> <guild>
+/g promote <user> <guild>
 # Promotes a user in a guild
 ```
 # Home <a name="net_forthecrown_commands_home"></a>
@@ -715,7 +741,7 @@ Permission: `ftc.commands.pay`
 # /shop <a name="net_forthecrown_commands_economy_CommandShop"></a>
 Opens the shop menu  
   
-Permission: `ftc.commands.Shop`  
+Permission: `ftc.commands.shop`  
 
 # /shophistory <a name="net_forthecrown_commands_economy_CommandShopHistory"></a>
 Shows the history of the shop you're looking at  
@@ -743,7 +769,7 @@ Permission: `ftc.commands.withdraw`
 # /sell <a name="net_forthecrown_commands_economy_CommandSell"></a>
 Sells an item your holding  
   
-Permission: `ftc.commands.Sell`  
+Permission: `ftc.commands.sell`  
 ## Usages
 ```yaml
 /sell
@@ -755,7 +781,304 @@ Allows you to edit a shop
   
 Permission: `ftc.commands.shopedit`  
 Aliases: `shopedit`, `signshop`  
+# User <a name="net_forthecrown_commands_user"></a>
+# /user_titles <a name="net_forthecrown_commands_user_UserTitlesNode"></a>
+An FTC command (default description)  
+  
+Permission: `ftc.admin`  
+## Usages
+```yaml
+/user_titles <user>
+# Displays a user's active title,
+# available titles and tier
+
+/user_titles <user> tier
+# Shows a user's tier
+
+/user_titles <user> tier <tier>
+# Sets the user's tiers
+
+/user_titles <user> title
+# Show's a user's active title
+
+/user_titles <user> title <title>
+# Sets a user's active title
+
+/user_titles <user> available_titles
+# Lists a user's available titles
+
+/user_titles <user> available_titles add <title list>
+# Adds all titles to a user
+
+/user_titles <user> available_titles remove <title list>
+# Removes all titles from a user
+```
+
+# /user_earnings <a name="net_forthecrown_commands_user_UserEarningsNode"></a>
+An FTC command (default description)  
+  
+Permission: `ftc.admin`  
+Aliases: `userearnings`  
+## Usages
+```yaml
+/user_earnings <user> auto_sell
+# Lists a user's auto sell materials
+
+/user_earnings <user> auto_sell clear
+# Clears a user's auto sell materials list
+
+/user_earnings <user> auto_sell add <material>
+# Adds a material to a user's auto sell list
+
+/user_earnings <user> auto_sell remove <material>
+# Removes a material from a user's auto sell list
+
+/user_earnings <user> earned
+# Lists how many Rhines a user has earned
+# from every material they've sold
+
+/user_earnings <user> earned clear
+# Clears all the user's earnings data
+
+/user_earnings <user> earned set <material> <amount: number>
+# Sets the <amount> the user has earned
+# from the <material>
+
+/user_earnings <user> earned add <material> <amount: number(1..)>
+# Adds <amount> to the earned amount
+
+/user_earnings <user> earned remove <material> <amount: number(1..)>
+# Removes <amount> from the earnings of
+# <material>
+```
+
+# /user_timestamps <a name="net_forthecrown_commands_user_UserTimeNode"></a>
+An FTC command (default description)  
+  
+Permission: `ftc.admin`  
+## Usages
+```yaml
+/user_timestamps <user>
+# Shows a user's time fields as
+# human-readable dates
+
+/user_timestamps <user> set <time field> <time stamp: number>
+# Sets the <time field> to the given <time stamp>
+# value, the <time stamp> is a UNIX millisecond
+# time stamp
+
+/user_timestamps <user> set <time field> -now
+# Sets the <time field> to the current
+# moment in time.
+
+/user_timestamps <user> unset <time field>
+# Resets the <time field> for a user
+```
+
+# /user_tab <a name="net_forthecrown_commands_user_UserTabNode"></a>
+An FTC command (default description)  
+  
+Permission: `ftc.admin`  
+## Usages
+```yaml
+/user_tab <user> <prefix | suffix | tabName>
+# Shows the current value
+
+/user_tab <user> <prefix | suffix | tabName> -clears
+# Clears the value
+
+/user_tab <user> <prefix | suffix | tabName> <text>
+# Sets the value
+```
+
+# /user_cosmetics <a name="net_forthecrown_commands_user_UserCosmeticsNode"></a>
+An FTC command (default description)  
+  
+Permission: `ftc.admin`  
+Aliases: `user_effects`, `usercosmetics`, `usereffects`  
+## Usages
+```yaml
+/user_cosmetics <user> <effect type>
+# Shows a user's active and available <effect types>
+
+/user_cosmetics <user> <effect type> set <cosmetic>
+# Sets the user's active <effect type>
+
+/user_cosmetics <user> <effect type> unset
+# Clears the user's active <effect type> cosmetic
+
+/user_cosmetics <user> <effect type> clear
+# Clears the user's available
+# <effect type> cosmetics
+
+/user_cosmetics <user> <effect type> add <cosmetic>
+# Adds the <cosmetic> to the user's
+# cosmetic effect list
+
+/user_cosmetics <user> <effect type> remove <cosmetic>
+# Removes the <cosmetic> from the user's
+# available cosmetics list
+```
+
+# /user_alts <a name="net_forthecrown_commands_user_UserAltNode"></a>
+An FTC command (default description)  
+  
+Permission: `ftc.admin`  
+## Usages
+```yaml
+/user_alts <user>
+# Lists a <user>'s alt accounts and main account,
+# if they have them
+
+/user_alts <user> add <alt>
+# Adds a <target> as an alt for a <user>
+
+/user_alts <user> remove <alt>
+# Removes a <target> as an alt for a <user>
+
+/user_alts <user> clear
+# Clears all alt accounts that belong to a <user>
+```
+
+# /ftcuser <a name="net_forthecrown_commands_user_UserCommands$UserCommand"></a>
+An FTC command (default description)  
+  
+Permission: `ftc.admin`  
+Aliases: `users`, `user`  
+## Usages
+```yaml
+/ftcuser <user> timestamps
+# Shows a user's time fields as
+# human-readable dates
+
+/ftcuser <user> timestamps set <time field> <time stamp: number>
+# Sets the <time field> to the given <time stamp>
+# value, the <time stamp> is a UNIX millisecond
+# time stamp
+
+/ftcuser <user> timestamps set <time field> -now
+# Sets the <time field> to the current
+# moment in time.
+
+/ftcuser <user> timestamps unset <time field>
+# Resets the <time field> for a user
+
+/ftcuser <user> titles
+# Displays a user's active title,
+# available titles and tier
+
+/ftcuser <user> titles tier
+# Shows a user's tier
+
+/ftcuser <user> titles tier <tier>
+# Sets the user's tiers
+
+/ftcuser <user> titles title
+# Show's a user's active title
+
+/ftcuser <user> titles title <title>
+# Sets a user's active title
+
+/ftcuser <user> titles available_titles
+# Lists a user's available titles
+
+/ftcuser <user> titles available_titles add <title list>
+# Adds all titles to a user
+
+/ftcuser <user> titles available_titles remove <title list>
+# Removes all titles from a user
+
+/ftcuser <user> cosmetics <effect type>
+# Shows a user's active and available <effect types>
+
+/ftcuser <user> cosmetics <effect type> set <cosmetic>
+# Sets the user's active <effect type>
+
+/ftcuser <user> cosmetics <effect type> unset
+# Clears the user's active <effect type> cosmetic
+
+/ftcuser <user> cosmetics <effect type> clear
+# Clears the user's available
+# <effect type> cosmetics
+
+/ftcuser <user> cosmetics <effect type> add <cosmetic>
+# Adds the <cosmetic> to the user's
+# cosmetic effect list
+
+/ftcuser <user> cosmetics <effect type> remove <cosmetic>
+# Removes the <cosmetic> from the user's
+# available cosmetics list
+
+/ftcuser <user> earnings auto_sell
+# Lists a user's auto sell materials
+
+/ftcuser <user> earnings auto_sell clear
+# Clears a user's auto sell materials list
+
+/ftcuser <user> earnings auto_sell add <material>
+# Adds a material to a user's auto sell list
+
+/ftcuser <user> earnings auto_sell remove <material>
+# Removes a material from a user's auto sell list
+
+/ftcuser <user> earnings earned
+# Lists how many Rhines a user has earned
+# from every material they've sold
+
+/ftcuser <user> earnings earned clear
+# Clears all the user's earnings data
+
+/ftcuser <user> earnings earned set <material> <amount: number>
+# Sets the <amount> the user has earned
+# from the <material>
+
+/ftcuser <user> earnings earned add <material> <amount: number(1..)>
+# Adds <amount> to the earned amount
+
+/ftcuser <user> earnings earned remove <material> <amount: number(1..)>
+# Removes <amount> from the earnings of
+# <material>
+
+/ftcuser <user> tab <prefix | suffix | tabName>
+# Shows the current value
+
+/ftcuser <user> tab <prefix | suffix | tabName> -clears
+# Clears the value
+
+/ftcuser <user> tab <prefix | suffix | tabName> <text>
+# Sets the value
+
+/ftcuser <user> alts
+# Lists a <user>'s alt accounts and main account,
+# if they have them
+
+/ftcuser <user> alts add <alt>
+# Adds a <target> as an alt for a <user>
+
+/ftcuser <user> alts remove <alt>
+# Removes a <target> as an alt for a <user>
+
+/ftcuser <user> alts clear
+# Clears all alt accounts that belong to a <user>
+```
 # Admin <a name="net_forthecrown_commands_admin"></a>
+# /cooldown <a name="net_forthecrown_commands_admin_CommandCooldown"></a>
+Controls various cooldowns  
+  
+Permission: `ftc.commands.cooldown`  
+## Usages
+```yaml
+/cooldown <user> <category>
+# Shows how long a <user> is on cooldown in a <category>
+
+/cooldown <user> <category> add [<length>]
+# Adds a <user> into a <category>'s cooldown.
+# If <length> is not set, the cooldown will never end
+
+/cooldown <user> <category> remove
+# Removes a <user> from a cooldown in a <category>
+```
+
 # /ftcstruct <a name="net_forthecrown_commands_admin_CommandFtcStruct"></a>
 Command to place, create and manage FTC structures  
   
@@ -953,13 +1276,51 @@ Permission: `ftc.royalsword`
 # Forces your held sword to update
 # the lore and sword data, this is
 # normally done after killing any mob
-# with the sword
-
-/royalsword data
-# Views the data of the sword you're holding
+# with the sword, or after using a sword's
+# ability
 
 /royalsword upgrade
 # Upgrades your held sword by 1 level
+
+/royalsword ability
+# Shows the active ability of your held sword
+
+/royalsword ability <ability> [<level: number(1..)>]
+# Sets the active ability of your held sword
+# If <level> is not set, defaults to 1
+
+/royalsword ability cooldown <ticks>
+# Adds a cooldown override to the ability of the sword
+# you're holding
+
+/royalsword ability cooldown remove_override
+# Removes the cooldown override of the sword you're holding
+
+/royalsword ability remaining_uses <uses: number(0..)>
+# Sets the remaining uses of the ability of the
+# sword you're holding
+
+/royalsword ability remaining_uses infinite
+# Sets the remaining uses to 'infinite' for the
+# ability of the sword you're holding.
+# This means the ability will never run out of uses
+
+/royalsword data
+# Displays the Sword data
+
+/royalsword data view [<path: nbt path>]
+# Displays Sword data, if [path] is set, shows only
+# data at that path
+
+/royalsword data insert <path: nbt path> <tag>
+# Inserts a <tag> into Sword data at a <path>
+
+/royalsword data merge <tag>
+# Merges a <tag> into Sword data
+
+/royalsword data set <tag>
+# Completely overwrites the existing Sword data
+# and sets it to <tag>
 ```
 
 # /getpos <a name="net_forthecrown_commands_admin_CommandGetPos"></a>
@@ -1135,6 +1496,12 @@ Aliases: `editsign`
 
 /sign <pos: x,y,z> <line: number(1..4)> -clear
 # Clears <line>
+
+/sign <pos: x,y,z> type <type>
+# Sets the sign's type
+
+/sign <pos: x,y,z> glow <true | false>
+# Makes a sign glow/not glow
 ```
 
 # /teleport <a name="net_forthecrown_commands_admin_CommandTeleport"></a>
@@ -1184,6 +1551,35 @@ Permission: `ftc.admin`
 # Reloads the <module>
 ```
 
+# /invstore <a name="net_forthecrown_commands_admin_CommandInvStore"></a>
+Lets you give players separate inventories  
+  
+Permission: `ftc.admin`  
+## Usages
+```yaml
+/invstore save <player> <category: quoted string> [-doNotClear]
+# Saves a <player>'s inventory in a <category>
+# If the '-doNotClear' flag is not set, the player's
+# inventory is cleared after it's stored away
+
+/invstore return <player> <category: quoted string> [-doNotClear]
+# Returns all items a <player> has stored in a <category>
+# If the '-doNotClear' flag is not set, the player's inventory
+# is cleared before any items are returned
+# This command will also remove the items from storage
+
+/invstore swap <player> <category: quoted string>
+# Swaps a <player>'s current inventory with the one stored in
+# <category>. If the player has no stored inventory in <category>
+# then no items are returned.
+# In either case, the player's current items are saved in
+# the <category>
+
+/invstore give <player> <category: quoted string> [-doNotClear]
+# Works like the 'return' argument, except, it doesn't
+# remove the items from storage
+```
+
 # /hologram <a name="net_forthecrown_commands_admin_CommandHologram"></a>
 An FTC command (default description)  
   
@@ -1225,16 +1621,14 @@ Aliases: `script`
 /scripts eval <java script code>
 # Runs the given JavaScript code
 
-/scripts run <script file> [-doNotClose]
+/scripts run <script file> [args=<args array>] [close_after=<true | false>] [method=<name>]
 # Runs the given script file's global function
-# If -doNotClose flag is set, the script won't
-# be shutdown after execution
-
-/scripts run <script file> <method name> [-doNotClose]
-# Runs the given script file's global function, then
-# runs the given method.
-# If -doNotClose flag is set, the script won't
-# be shutdown after execution
+# If the <args> argument is present, the set string array
+# is added into the script.
+# If <close_after> is set to 'true' or not set at all, the
+# script is closed after execution, else, it stays loaded
+# <method> specifies the name of the method to run after
+# the global scope has been executed
 
 /scripts delete <script file>
 # Deletes a <script file>
@@ -1249,254 +1643,7 @@ Aliases: `rw`
 # /structfunction <a name="net_forthecrown_commands_admin_CommandStructFunction"></a>
 Ignore this command  
   
-Permission: `ftc.commands.StructFunction`  
-# User <a name="net_forthecrown_commands_user"></a>
-# /user_titles <a name="net_forthecrown_commands_user_UserTitlesNode"></a>
-An FTC command (default description)  
-  
-Permission: `ftc.admin`  
-## Usages
-```yaml
-/user_titles <user>
-# Displays a user's active title,
-# available titles and tier
-
-/user_titles <user> tier
-# Shows a user's tier
-
-/user_titles <user> tier <tier>
-# Sets the user's tiers
-
-/user_titles <user> title
-# Show's a user's active title
-
-/user_titles <user> title <title>
-# Sets a user's active title
-
-/user_titles <user> available_titles
-# Lists a user's available titles
-
-/user_titles <user> available_titles add <title list>
-# Adds all titles to a user
-
-/user_titles <user> available_titles remove <title list>
-# Removes all titles from a user
-```
-
-# /user_earnings <a name="net_forthecrown_commands_user_UserEarningsNode"></a>
-An FTC command (default description)  
-  
-Permission: `ftc.admin`  
-Aliases: `userearnings`  
-## Usages
-```yaml
-/user_earnings <user> auto_sell
-# Lists a user's auto sell materials
-
-/user_earnings <user> auto_sell clear
-# Clears a user's auto sell materials list
-
-/user_earnings <user> auto_sell add <material>
-# Adds a material to a user's auto sell list
-
-/user_earnings <user> auto_sell remove <material>
-# Removes a material from a user's auto sell list
-
-/user_earnings <user> earned
-# Lists how many Rhines a user has earned
-# from every material they've sold
-
-/user_earnings <user> earned clear
-# Clears all the user's earnings data
-
-/user_earnings <user> earned set <material> <amount: number>
-# Sets the <amount> the user has earned
-# from the <material>
-
-/user_earnings <user> earned add <material> <amount: number(1..)>
-# Adds <amount> to the earned amount
-
-/user_earnings <user> earned remove <material> <amount: number(1..)>
-# Removes <amount> from the earnings of
-# <material>
-```
-
-# /user_timestamps <a name="net_forthecrown_commands_user_UserTimeNode"></a>
-An FTC command (default description)  
-  
-Permission: `ftc.admin`  
-## Usages
-```yaml
-/user_timestamps <user>
-# Shows a user's time fields as
-# human-readable dates
-
-/user_timestamps <user> set <time field> <time stamp: number>
-# Sets the <time field> to the given <time stamp>
-# value, the <time stamp> is a UNIX millisecond
-# time stamp
-
-/user_timestamps <user> set <time field> -now
-# Sets the <time field> to the current
-# moment in time.
-
-/user_timestamps <user> unset <time field>
-# Resets the <time field> for a user
-```
-
-# /user_tab <a name="net_forthecrown_commands_user_UserTabNode"></a>
-An FTC command (default description)  
-  
-Permission: `ftc.admin`  
-## Usages
-```yaml
-/user_tab <user> <prefix | suffix | tabName>
-# Shows the current value
-
-/user_tab <user> <prefix | suffix | tabName> -clears
-# Clears the value
-
-/user_tab <user> <prefix | suffix | tabName> <text>
-# Sets the value
-```
-
-# /user_cosmetics <a name="net_forthecrown_commands_user_UserCosmeticsNode"></a>
-An FTC command (default description)  
-  
-Permission: `ftc.admin`  
-Aliases: `user_effects`, `usercosmetics`, `usereffects`  
-## Usages
-```yaml
-/user_cosmetics <user> <effect type>
-# Shows a user's active and available <effect types>
-
-/user_cosmetics <user> <effect type> set <cosmetic>
-# Sets the user's active <effect type>
-
-/user_cosmetics <user> <effect type> unset
-# Clears the user's active <effect type> cosmetic
-
-/user_cosmetics <user> <effect type> clear
-# Clears the user's available
-# <effect type> cosmetics
-
-/user_cosmetics <user> <effect type> add <cosmetic>
-# Adds the <cosmetic> to the user's
-# cosmetic effect list
-
-/user_cosmetics <user> <effect type> remove <cosmetic>
-# Removes the <cosmetic> from the user's
-# available cosmetics list
-```
-
-# /ftcuser <a name="net_forthecrown_commands_user_UserCommands$UserCommand"></a>
-An FTC command (default description)  
-  
-Permission: `ftc.admin`  
-Aliases: `users`, `user`  
-## Usages
-```yaml
-/ftcuser <user> timestamps
-# Shows a user's time fields as
-# human-readable dates
-
-/ftcuser <user> timestamps set <time field> <time stamp: number>
-# Sets the <time field> to the given <time stamp>
-# value, the <time stamp> is a UNIX millisecond
-# time stamp
-
-/ftcuser <user> timestamps set <time field> -now
-# Sets the <time field> to the current
-# moment in time.
-
-/ftcuser <user> timestamps unset <time field>
-# Resets the <time field> for a user
-
-/ftcuser <user> titles
-# Displays a user's active title,
-# available titles and tier
-
-/ftcuser <user> titles tier
-# Shows a user's tier
-
-/ftcuser <user> titles tier <tier>
-# Sets the user's tiers
-
-/ftcuser <user> titles title
-# Show's a user's active title
-
-/ftcuser <user> titles title <title>
-# Sets a user's active title
-
-/ftcuser <user> titles available_titles
-# Lists a user's available titles
-
-/ftcuser <user> titles available_titles add <title list>
-# Adds all titles to a user
-
-/ftcuser <user> titles available_titles remove <title list>
-# Removes all titles from a user
-
-/ftcuser <user> cosmetics <effect type>
-# Shows a user's active and available <effect types>
-
-/ftcuser <user> cosmetics <effect type> set <cosmetic>
-# Sets the user's active <effect type>
-
-/ftcuser <user> cosmetics <effect type> unset
-# Clears the user's active <effect type> cosmetic
-
-/ftcuser <user> cosmetics <effect type> clear
-# Clears the user's available
-# <effect type> cosmetics
-
-/ftcuser <user> cosmetics <effect type> add <cosmetic>
-# Adds the <cosmetic> to the user's
-# cosmetic effect list
-
-/ftcuser <user> cosmetics <effect type> remove <cosmetic>
-# Removes the <cosmetic> from the user's
-# available cosmetics list
-
-/ftcuser <user> earnings auto_sell
-# Lists a user's auto sell materials
-
-/ftcuser <user> earnings auto_sell clear
-# Clears a user's auto sell materials list
-
-/ftcuser <user> earnings auto_sell add <material>
-# Adds a material to a user's auto sell list
-
-/ftcuser <user> earnings auto_sell remove <material>
-# Removes a material from a user's auto sell list
-
-/ftcuser <user> earnings earned
-# Lists how many Rhines a user has earned
-# from every material they've sold
-
-/ftcuser <user> earnings earned clear
-# Clears all the user's earnings data
-
-/ftcuser <user> earnings earned set <material> <amount: number>
-# Sets the <amount> the user has earned
-# from the <material>
-
-/ftcuser <user> earnings earned add <material> <amount: number(1..)>
-# Adds <amount> to the earned amount
-
-/ftcuser <user> earnings earned remove <material> <amount: number(1..)>
-# Removes <amount> from the earnings of
-# <material>
-
-/ftcuser <user> tab <prefix | suffix | tabName>
-# Shows the current value
-
-/ftcuser <user> tab <prefix | suffix | tabName> -clears
-# Clears the value
-
-/ftcuser <user> tab <prefix | suffix | tabName> <text>
-# Sets the value
-```
+Permission: `ftc.commands.structfunction`  
 # Tpa <a name="net_forthecrown_commands_tpa"></a>
 # /tpdenyall <a name="net_forthecrown_commands_tpa_CommandTpDenyAll"></a>
 Denies all incoming tpa requests  
@@ -1695,7 +1842,7 @@ Aliases: `pardonip`, `ippardon`, `pardonipban`
 # /punish <a name="net_forthecrown_commands_punish_CommandPunish"></a>
 Opens the punishment menu for a specific user  
   
-Permission: `ftc.commands.Punish`  
+Permission: `ftc.commands.punish`  
 Aliases: `p`  
 ## Usages
 ```yaml
@@ -1766,10 +1913,10 @@ Permission: `ftc.admin`
 Aliases: `nameitem`, `renameitem`, `itemrename`  
 ## Usages
 ```yaml
-/itemname <name>
+/itemname <text>
 # Sets the name of the item you're holding
 # Note:
-# If the <name> is a JSON component (eg: {"text":"Item Name"})
+# If the <text> is a JSON component (eg: {"text":"Item Name"})
 # The name won't automatically become non-italic
 # and white, you'll be required to manually set them to
 # that configuration
@@ -1799,9 +1946,9 @@ Aliases: `itemstacks`, `itemstack`, `item`
 # Clears your held item's lore
 
 /items lore add <text>
-# Adds the <text> to your held item's lore
+# Adds <text> to your held item's lore
 # Note:
-# If the <name> is a JSON component (eg: {"text":"Item Name"})
+# If the <text> is a JSON component (eg: {"text":"Item Name"})
 # The name won't automatically become non-italic
 # and white, you'll be required to manually set them to
 # that configuration
@@ -1815,10 +1962,10 @@ Aliases: `itemstacks`, `itemstack`, `item`
 /items lore remove between <start index> <end index>
 # Removes all lore between the 2 lines
 
-/items name <name>
+/items name <text>
 # Sets the name of the item you're holding
 # Note:
-# If the <name> is a JSON component (eg: {"text":"Item Name"})
+# If the <text> is a JSON component (eg: {"text":"Item Name"})
 # The name won't automatically become non-italic
 # and white, you'll be required to manually set them to
 # that configuration
@@ -1826,23 +1973,30 @@ Aliases: `itemstacks`, `itemstack`, `item`
 /items name -clear
 # Clears the name of the item you're holding
 
-/items data view [<nbt path>]
-# Displays the item's data
-# If <nbt path> is set, then it'll only display the data
-# at that path, otherwise the entire item's NBT is shown
+/items data
+# Displays the Item data
 
-/items data give_command
-# Creates a /give command for the item you're holding
+/items data view [<path: nbt path>]
+# Displays Item data, if [path] is set, shows only
+# data at that path
+# Note: the <tag> and <path> roots are the item's raw NBT
+# Not the 'tag' element.
 
-/items data merge <compound tag>
-# Merges the <compound tag> into the item's tag
-# Note: the <compound tag> is put into the item's raw
-# NBT, not into the 'tag' element in the NBT
+/items data insert <path: nbt path> <tag>
+# Inserts a <tag> into Item data at a <path>
+# Note: the <tag> and <path> roots are the item's raw NBT
+# Not the 'tag' element.
 
-/items data remove <nbt path>
-# Removes a tag at the given NBT path.
-# Note: the path's root is considered the item's raw
-# NBT, not the 'tag' element in the data
+/items data merge <tag>
+# Merges a <tag> into Item data
+# Note: the <tag> and <path> roots are the item's raw NBT
+# Not the 'tag' element.
+
+/items data set <tag>
+# Completely overwrites the existing Item data
+# and sets it to <tag>
+# Note: the <tag> and <path> roots are the item's raw NBT
+# Not the 'tag' element.
 
 /items attributes clear
 # Clears the item's Attribute Modifiers
@@ -1887,9 +2041,9 @@ Aliases: `itemlore`, `lores`, `itemlores`
 # Clears your held item's lore
 
 /lore add <text>
-# Adds the <text> to your held item's lore
+# Adds <text> to your held item's lore
 # Note:
-# If the <name> is a JSON component (eg: {"text":"Item Name"})
+# If the <text> is a JSON component (eg: {"text":"Item Name"})
 # The name won't automatically become non-italic
 # and white, you'll be required to manually set them to
 # that configuration
@@ -1911,23 +2065,30 @@ Permission: `ftc.admin`
 Aliases: `item_tags`, `itemnbt`, `itemdata`, `itemtags`  
 ## Usages
 ```yaml
-/item_data view [<nbt path>]
-# Displays the item's data
-# If <nbt path> is set, then it'll only display the data
-# at that path, otherwise the entire item's NBT is shown
+/item_data
+# Displays the Item data
 
-/item_data give_command
-# Creates a /give command for the item you're holding
+/item_data view [<path: nbt path>]
+# Displays Item data, if [path] is set, shows only
+# data at that path
+# Note: the <tag> and <path> roots are the item's raw NBT
+# Not the 'tag' element.
 
-/item_data merge <compound tag>
-# Merges the <compound tag> into the item's tag
-# Note: the <compound tag> is put into the item's raw
-# NBT, not into the 'tag' element in the NBT
+/item_data insert <path: nbt path> <tag>
+# Inserts a <tag> into Item data at a <path>
+# Note: the <tag> and <path> roots are the item's raw NBT
+# Not the 'tag' element.
 
-/item_data remove <nbt path>
-# Removes a tag at the given NBT path.
-# Note: the path's root is considered the item's raw
-# NBT, not the 'tag' element in the data
+/item_data merge <tag>
+# Merges a <tag> into Item data
+# Note: the <tag> and <path> roots are the item's raw NBT
+# Not the 'tag' element.
+
+/item_data set <tag>
+# Completely overwrites the existing Item data
+# and sets it to <tag>
+# Note: the <tag> and <path> roots are the item's raw NBT
+# Not the 'tag' element.
 ```
 
 # /item_attribute_modifiers <a name="net_forthecrown_commands_item_ItemAttributeNode"></a>
@@ -3164,6 +3325,52 @@ Permission: `ftc.commands.warp`
 
 /warp create <name>
 # Creates a new warp
+
+/warp <warp>
+# Uses a <warp>
+
+/warp <warp> <user>
+# Makes a <user> use a <warp>
+
+/warp <warp> remove
+# Removes a <warp>
+
+/warp <warp> edit destination
+# Sets a <warp>'s destination to where you're standing
+
+/warp <warp> edit destination [world=<world>] [pos=<x,y,z>] [yaw=<number>] [pitch=<pitch>]
+# Sets the destination to the given options
+
+/warp <warp> edit test silent
+# Shows if the Usage checks of warp will show fail messages
+
+/warp <warp> edit test silent <true | false>
+# Sets if warp will show fail messages or not
+
+/warp <warp> edit test
+# Lists all tests a warp has
+
+/warp <warp> edit test clear
+# Clears all tests in a warp
+
+/warp <warp> edit test add <test type> [<test value>]
+# Adds a <test type> to a warp
+# <test value> allows you to specify data for the <test type>
+# to use. The format of data required here, is determined
+# by the <test type>
+
+/warp <warp> edit test add -first <test type> [<test value>]
+# Inserts a <test type> to a warp's test list's first place
+# [<test value>] allows you to specify data for the <test type>
+# to use. The format of data required here, is determined
+# by the <test type>
+
+/warp <warp> edit test remove <index: number(1..)> [-at <index: number(1..)>]
+# Removes a test value from a warp at an <index>
+
+/warp <warp> edit test remove -between <start index> <end index>
+# Removes all test values between the <start index>
+# and <end index>
 ```
 
 # /kit <a name="net_forthecrown_commands_usables_UseCmdCommand$KitCommand"></a>
@@ -3177,6 +3384,61 @@ Permission: `ftc.commands.kit`
 
 /kit create <name>
 # Creates a new kit
+
+/kit <kit>
+# Uses a <kit>
+
+/kit <kit> <user>
+# Makes a <user> use a <kit>
+
+/kit <kit> remove
+# Removes a <kit>
+
+/kit <kit> edit items
+# Sets the items of a <kit> to the items in your inventory
+
+/kit <kit> edit items list
+# Lists all the items in a <kit>
+
+/kit <kit> edit items add
+# Adds the item you're holding to a <kit>
+
+/kit <kit> edit items add <item> <amount: number(1..64)>
+# Adds an <item> to a <kit>
+
+/kit <kit> edit items remove <index: number(1..)>
+# Removes an item at <index> from a <kit>
+
+/kit <kit> edit test silent
+# Shows if the Usage checks of kit will show fail messages
+
+/kit <kit> edit test silent <true | false>
+# Sets if kit will show fail messages or not
+
+/kit <kit> edit test
+# Lists all tests a kit has
+
+/kit <kit> edit test clear
+# Clears all tests in a kit
+
+/kit <kit> edit test add <test type> [<test value>]
+# Adds a <test type> to a kit
+# <test value> allows you to specify data for the <test type>
+# to use. The format of data required here, is determined
+# by the <test type>
+
+/kit <kit> edit test add -first <test type> [<test value>]
+# Inserts a <test type> to a kit's test list's first place
+# [<test value>] allows you to specify data for the <test type>
+# to use. The format of data required here, is determined
+# by the <test type>
+
+/kit <kit> edit test remove <index: number(1..)> [-at <index: number(1..)>]
+# Removes a test value from a kit at an <index>
+
+/kit <kit> edit test remove -between <start index> <end index>
+# Removes all test values between the <start index>
+# and <end index>
 ```
 
 # /area_triggers <a name="net_forthecrown_commands_usables_TriggerNode"></a>
@@ -3184,22 +3446,422 @@ An FTC command (default description)
   
 Permission: `ftc.usables`  
 Aliases: `usable_triggers`, `triggers`  
+## Usages
+```yaml
+/area_triggers -create <name>
+# Creates a trigger from your currently selected WorldEdit
+# selection
+
+/area_triggers -create <name> <pos1: x,y,z> <pos2: x,y,z>
+# Creates a trigger from the area between <pos1> and <pos2>
+
+/area_triggers <trigger name> type
+# Shows a trigger's type
+
+/area_triggers <trigger name> type <type>
+# Sets a trigger's type to <type>
+
+/area_triggers <trigger name> remove
+# Removes the triggers
+
+/area_triggers <trigger name> action
+# Lists all actions a triggers has
+
+/area_triggers <trigger name> action clear
+# Clears all actions in a triggers
+
+/area_triggers <trigger name> action add <action type> [<action value>]
+# Adds a <action type> to a triggers
+# <action value> allows you to specify data for the <action type>
+# to use. The format of data required here, is determined
+# by the <action type>
+
+/area_triggers <trigger name> action add -first <action type> [<action value>]
+# Inserts a <action type> to a triggers's action list's first place
+# [<action value>] allows you to specify data for the <action type>
+# to use. The format of data required here, is determined
+# by the <action type>
+
+/area_triggers <trigger name> action remove <index: number(1..)> [-at <index: number(1..)>]
+# Removes a action value from a triggers at an <index>
+
+/area_triggers <trigger name> action remove -between <start index> <end index>
+# Removes all action values between the <start index>
+# and <end index>
+
+/area_triggers <trigger name> test silent
+# Shows if the Usage checks of triggers will show fail messages
+
+/area_triggers <trigger name> test silent <true | false>
+# Sets if triggers will show fail messages or not
+
+/area_triggers <trigger name> test
+# Lists all tests a triggers has
+
+/area_triggers <trigger name> test clear
+# Clears all tests in a triggers
+
+/area_triggers <trigger name> test add <test type> [<test value>]
+# Adds a <test type> to a triggers
+# <test value> allows you to specify data for the <test type>
+# to use. The format of data required here, is determined
+# by the <test type>
+
+/area_triggers <trigger name> test add -first <test type> [<test value>]
+# Inserts a <test type> to a triggers's test list's first place
+# [<test value>] allows you to specify data for the <test type>
+# to use. The format of data required here, is determined
+# by the <test type>
+
+/area_triggers <trigger name> test remove <index: number(1..)> [-at <index: number(1..)>]
+# Removes a test value from a triggers at an <index>
+
+/area_triggers <trigger name> test remove -between <start index> <end index>
+# Removes all test values between the <start index>
+# and <end index>
+```
 
 # /usable_block <a name="net_forthecrown_commands_usables_UsableBlockNode"></a>
 An FTC command (default description)  
   
 Permission: `ftc.usables`  
+## Usages
+```yaml
+/usable_block -create <position: x,y,z>
+# Creates a new usable
+
+/usable_block <position: x,y,z> remove
+# Removes the block
+
+/usable_block <position: x,y,z> action
+# Lists all actions a block has
+
+/usable_block <position: x,y,z> action clear
+# Clears all actions in a block
+
+/usable_block <position: x,y,z> action add <action type> [<action value>]
+# Adds a <action type> to a block
+# <action value> allows you to specify data for the <action type>
+# to use. The format of data required here, is determined
+# by the <action type>
+
+/usable_block <position: x,y,z> action add -first <action type> [<action value>]
+# Inserts a <action type> to a block's action list's first place
+# [<action value>] allows you to specify data for the <action type>
+# to use. The format of data required here, is determined
+# by the <action type>
+
+/usable_block <position: x,y,z> action remove <index: number(1..)> [-at <index: number(1..)>]
+# Removes a action value from a block at an <index>
+
+/usable_block <position: x,y,z> action remove -between <start index> <end index>
+# Removes all action values between the <start index>
+# and <end index>
+
+/usable_block <position: x,y,z> test silent
+# Shows if the Usage checks of block will show fail messages
+
+/usable_block <position: x,y,z> test silent <true | false>
+# Sets if block will show fail messages or not
+
+/usable_block <position: x,y,z> test
+# Lists all tests a block has
+
+/usable_block <position: x,y,z> test clear
+# Clears all tests in a block
+
+/usable_block <position: x,y,z> test add <test type> [<test value>]
+# Adds a <test type> to a block
+# <test value> allows you to specify data for the <test type>
+# to use. The format of data required here, is determined
+# by the <test type>
+
+/usable_block <position: x,y,z> test add -first <test type> [<test value>]
+# Inserts a <test type> to a block's test list's first place
+# [<test value>] allows you to specify data for the <test type>
+# to use. The format of data required here, is determined
+# by the <test type>
+
+/usable_block <position: x,y,z> test remove <index: number(1..)> [-at <index: number(1..)>]
+# Removes a test value from a block at an <index>
+
+/usable_block <position: x,y,z> test remove -between <start index> <end index>
+# Removes all test values between the <start index>
+# and <end index>
+```
 
 # /usable_entity <a name="net_forthecrown_commands_usables_UsableEntityNode"></a>
 An FTC command (default description)  
   
 Permission: `ftc.usables`  
+## Usages
+```yaml
+/usable_entity -create <entity: selector>
+# Creates a new usable
+
+/usable_entity <entity: selector> remove
+# Removes the entity
+
+/usable_entity <entity: selector> action
+# Lists all actions a entity has
+
+/usable_entity <entity: selector> action clear
+# Clears all actions in a entity
+
+/usable_entity <entity: selector> action add <action type> [<action value>]
+# Adds a <action type> to a entity
+# <action value> allows you to specify data for the <action type>
+# to use. The format of data required here, is determined
+# by the <action type>
+
+/usable_entity <entity: selector> action add -first <action type> [<action value>]
+# Inserts a <action type> to a entity's action list's first place
+# [<action value>] allows you to specify data for the <action type>
+# to use. The format of data required here, is determined
+# by the <action type>
+
+/usable_entity <entity: selector> action remove <index: number(1..)> [-at <index: number(1..)>]
+# Removes a action value from a entity at an <index>
+
+/usable_entity <entity: selector> action remove -between <start index> <end index>
+# Removes all action values between the <start index>
+# and <end index>
+
+/usable_entity <entity: selector> test silent
+# Shows if the Usage checks of entity will show fail messages
+
+/usable_entity <entity: selector> test silent <true | false>
+# Sets if entity will show fail messages or not
+
+/usable_entity <entity: selector> test
+# Lists all tests a entity has
+
+/usable_entity <entity: selector> test clear
+# Clears all tests in a entity
+
+/usable_entity <entity: selector> test add <test type> [<test value>]
+# Adds a <test type> to a entity
+# <test value> allows you to specify data for the <test type>
+# to use. The format of data required here, is determined
+# by the <test type>
+
+/usable_entity <entity: selector> test add -first <test type> [<test value>]
+# Inserts a <test type> to a entity's test list's first place
+# [<test value>] allows you to specify data for the <test type>
+# to use. The format of data required here, is determined
+# by the <test type>
+
+/usable_entity <entity: selector> test remove <index: number(1..)> [-at <index: number(1..)>]
+# Removes a test value from a entity at an <index>
+
+/usable_entity <entity: selector> test remove -between <start index> <end index>
+# Removes all test values between the <start index>
+# and <end index>
+```
 
 # /interactable <a name="net_forthecrown_commands_usables_InteractableCommands$CommandInteractable"></a>
 An FTC command (default description)  
   
 Permission: `ftc.admin`  
 Aliases: `usable`  
+## Usages
+```yaml
+/interactable triggers -create <name>
+# Creates a trigger from your currently selected WorldEdit
+# selection
+
+/interactable triggers -create <name> <pos1: x,y,z> <pos2: x,y,z>
+# Creates a trigger from the area between <pos1> and <pos2>
+
+/interactable triggers <trigger name> type
+# Shows a trigger's type
+
+/interactable triggers <trigger name> type <type>
+# Sets a trigger's type to <type>
+
+/interactable triggers <trigger name> remove
+# Removes the triggers
+
+/interactable triggers <trigger name> action
+# Lists all actions a triggers has
+
+/interactable triggers <trigger name> action clear
+# Clears all actions in a triggers
+
+/interactable triggers <trigger name> action add <action type> [<action value>]
+# Adds a <action type> to a triggers
+# <action value> allows you to specify data for the <action type>
+# to use. The format of data required here, is determined
+# by the <action type>
+
+/interactable triggers <trigger name> action add -first <action type> [<action value>]
+# Inserts a <action type> to a triggers's action list's first place
+# [<action value>] allows you to specify data for the <action type>
+# to use. The format of data required here, is determined
+# by the <action type>
+
+/interactable triggers <trigger name> action remove <index: number(1..)> [-at <index: number(1..)>]
+# Removes a action value from a triggers at an <index>
+
+/interactable triggers <trigger name> action remove -between <start index> <end index>
+# Removes all action values between the <start index>
+# and <end index>
+
+/interactable triggers <trigger name> test silent
+# Shows if the Usage checks of triggers will show fail messages
+
+/interactable triggers <trigger name> test silent <true | false>
+# Sets if triggers will show fail messages or not
+
+/interactable triggers <trigger name> test
+# Lists all tests a triggers has
+
+/interactable triggers <trigger name> test clear
+# Clears all tests in a triggers
+
+/interactable triggers <trigger name> test add <test type> [<test value>]
+# Adds a <test type> to a triggers
+# <test value> allows you to specify data for the <test type>
+# to use. The format of data required here, is determined
+# by the <test type>
+
+/interactable triggers <trigger name> test add -first <test type> [<test value>]
+# Inserts a <test type> to a triggers's test list's first place
+# [<test value>] allows you to specify data for the <test type>
+# to use. The format of data required here, is determined
+# by the <test type>
+
+/interactable triggers <trigger name> test remove <index: number(1..)> [-at <index: number(1..)>]
+# Removes a test value from a triggers at an <index>
+
+/interactable triggers <trigger name> test remove -between <start index> <end index>
+# Removes all test values between the <start index>
+# and <end index>
+
+/interactable block -create <position: x,y,z>
+# Creates a new usable
+
+/interactable block <position: x,y,z> remove
+# Removes the block
+
+/interactable block <position: x,y,z> action
+# Lists all actions a block has
+
+/interactable block <position: x,y,z> action clear
+# Clears all actions in a block
+
+/interactable block <position: x,y,z> action add <action type> [<action value>]
+# Adds a <action type> to a block
+# <action value> allows you to specify data for the <action type>
+# to use. The format of data required here, is determined
+# by the <action type>
+
+/interactable block <position: x,y,z> action add -first <action type> [<action value>]
+# Inserts a <action type> to a block's action list's first place
+# [<action value>] allows you to specify data for the <action type>
+# to use. The format of data required here, is determined
+# by the <action type>
+
+/interactable block <position: x,y,z> action remove <index: number(1..)> [-at <index: number(1..)>]
+# Removes a action value from a block at an <index>
+
+/interactable block <position: x,y,z> action remove -between <start index> <end index>
+# Removes all action values between the <start index>
+# and <end index>
+
+/interactable block <position: x,y,z> test silent
+# Shows if the Usage checks of block will show fail messages
+
+/interactable block <position: x,y,z> test silent <true | false>
+# Sets if block will show fail messages or not
+
+/interactable block <position: x,y,z> test
+# Lists all tests a block has
+
+/interactable block <position: x,y,z> test clear
+# Clears all tests in a block
+
+/interactable block <position: x,y,z> test add <test type> [<test value>]
+# Adds a <test type> to a block
+# <test value> allows you to specify data for the <test type>
+# to use. The format of data required here, is determined
+# by the <test type>
+
+/interactable block <position: x,y,z> test add -first <test type> [<test value>]
+# Inserts a <test type> to a block's test list's first place
+# [<test value>] allows you to specify data for the <test type>
+# to use. The format of data required here, is determined
+# by the <test type>
+
+/interactable block <position: x,y,z> test remove <index: number(1..)> [-at <index: number(1..)>]
+# Removes a test value from a block at an <index>
+
+/interactable block <position: x,y,z> test remove -between <start index> <end index>
+# Removes all test values between the <start index>
+# and <end index>
+
+/interactable entity -create <entity: selector>
+# Creates a new usable
+
+/interactable entity <entity: selector> remove
+# Removes the entity
+
+/interactable entity <entity: selector> action
+# Lists all actions a entity has
+
+/interactable entity <entity: selector> action clear
+# Clears all actions in a entity
+
+/interactable entity <entity: selector> action add <action type> [<action value>]
+# Adds a <action type> to a entity
+# <action value> allows you to specify data for the <action type>
+# to use. The format of data required here, is determined
+# by the <action type>
+
+/interactable entity <entity: selector> action add -first <action type> [<action value>]
+# Inserts a <action type> to a entity's action list's first place
+# [<action value>] allows you to specify data for the <action type>
+# to use. The format of data required here, is determined
+# by the <action type>
+
+/interactable entity <entity: selector> action remove <index: number(1..)> [-at <index: number(1..)>]
+# Removes a action value from a entity at an <index>
+
+/interactable entity <entity: selector> action remove -between <start index> <end index>
+# Removes all action values between the <start index>
+# and <end index>
+
+/interactable entity <entity: selector> test silent
+# Shows if the Usage checks of entity will show fail messages
+
+/interactable entity <entity: selector> test silent <true | false>
+# Sets if entity will show fail messages or not
+
+/interactable entity <entity: selector> test
+# Lists all tests a entity has
+
+/interactable entity <entity: selector> test clear
+# Clears all tests in a entity
+
+/interactable entity <entity: selector> test add <test type> [<test value>]
+# Adds a <test type> to a entity
+# <test value> allows you to specify data for the <test type>
+# to use. The format of data required here, is determined
+# by the <test type>
+
+/interactable entity <entity: selector> test add -first <test type> [<test value>]
+# Inserts a <test type> to a entity's test list's first place
+# [<test value>] allows you to specify data for the <test type>
+# to use. The format of data required here, is determined
+# by the <test type>
+
+/interactable entity <entity: selector> test remove <index: number(1..)> [-at <index: number(1..)>]
+# Removes a test value from a entity at an <index>
+
+/interactable entity <entity: selector> test remove -between <start index> <end index>
+# Removes all test values between the <start index>
+# and <end index>
+```
 # Waypoint <a name="net_forthecrown_commands_waypoint"></a>
 # /createwaypoint <a name="net_forthecrown_commands_waypoint_CommandCreateWaypoint"></a>
 Creates a new waypoint  
@@ -3222,6 +3884,20 @@ Aliases: `waypointcreate`
 /createwaypoint -region_pole
 # Creates a region pole waypoint from the block
 # you're looking at
+```
+
+# /listwaypoints <a name="net_forthecrown_commands_waypoint_CommandListWaypoints"></a>
+Lists named waypoints  
+  
+Permission: `ftc.waypoints`  
+Aliases: `listregions`, `regions`, `regionlist`, `waypointlist`  
+## Usages
+```yaml
+/listwaypoints
+# Lists named waypoints
+
+/listwaypoints <page: number(1..)> [<page size: number(5..20)>]
+# Lists named waypoints on a specific <page>
 ```
 
 # /invite <a name="net_forthecrown_commands_waypoint_CommandInvite"></a>
@@ -3491,6 +4167,6 @@ Permission: `ftc.commands.help`
 
 # Metadata
 This is an auto-generated command documentation file generated by the FTC plugin.  
-Date: `Fri Jan 13 23:27:32 EET 2023`  
-Plugin version: `1.19.3-1640`  
-Total commands: 215
+Date: `Sat Feb 11 02:32:40 EET 2023`  
+Plugin version: `1.19.3-1679`  
+Total commands: 219
