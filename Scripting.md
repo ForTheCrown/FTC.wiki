@@ -136,6 +136,8 @@ logger.info("I am logged message! :)");
 And a function to compile other scripts:
 ```js
 // This will only perform the Script#compile() call
+// Note: the path given to this function is relative to
+//  file of the current script
 const otherScript = compile("path/to/script.js");
 
 // Here, just like above, you can place objects into the script's
